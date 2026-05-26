@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facm </title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+    <link rel="stylesheet" th:href="@{/css/userAll.css}">
+    <link rel="stylesheet" th:href="@{/css/adminPage.css}">
+    <link rel="stylesheet" th:href="@{/css/alert.css}">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <aside th:replace="fragments/menu :: menu"></aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div class="back-navigation-context">
+                <a th:href="@{/admin/config}" class="btn-back-link">
+                    <i class="fa-solid fa-arrow-left"></i> Retour a la page de configuration
+                </a>
+            </div>
+
+            <div class="topbar-profile">
+                <div class="profile-info">
+                    <span class="profile-name">Bonjour, Admin</span>
+                    <div class="avatar">AD</div>
+                </div>
+            </div>
+        </header>
+
+        <div class="content-body">
+
+            <div class="page-title-row">
+                <div>
+                    <h1>Gestion des Utilisateurs</h1>
+                    <p>Ativez ou désactivez les profils et attribuez les niveaux d'accès au système.</p>
+                </div>
+                <div class="legend-box">
+                    <span class="legend-item"><span class="dot-red"></span> Dette année précédente</span>
+                </div>
+            </div>
+
+            <div class="filter-action-bar">
+                <div class="filter-group">
+                    <label><i class="fa-solid fa-circle-info"></i> Statut</label>
+                    <select id="filterStatus">
+                        <option value="all">Tous les statuts</option>
+                        <option value="actif">Actif</option>
+                        <option value="abandon">Non actif</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-card-container">
+                <table class="gps-data-table">
+                    <thead>
+                    <tr>
+                        <th>Nom complet</th>
+                        <th>Roles</th>
+                        <th>Adresse mail</th>
+                        <th>Statut</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+
+                    <tr th:each="u : ${users}" >
+                        <td>
+                            <div class="student-profile-cell">
+                                <div class="std-avatar">BC</div>
+                                <div class="std-details">
+                                    <span class="name" th:text="${u.nom}+' '+${u.prenon}" >Bahati Christian</span>
+                                    <span class="sub" th:text="${u.email}" >chris@gmail.com</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td th:text="${u.role?.nom}" >admin</td>
+                        <td th:text="${u.email}" >chris@gmail.com</td>
+                        <td><span class="status-badge status-active" th:text="${u.is_active==1 ? 'Actif' : 'Non actif' }" ></span></td>
+                        <td>
+                            <div class="action-buttons-wrapper">
+                                <button class="btn-table-action view" title="Voir toutes les information du profil"><i class="fa-regular fa-eye"></i></button>
+                                <button class="btn-table-action exclude" title="change de statut"><i class="fa-solid fa-user-slash"></i></button>
+                                <button class="btn-table-action delete" title="Supprimer définitivement/cette action est ireverssible"><i class="fa-regular fa-trash-can"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </main>
+</div>
+<script th:src="@{/js/adminPage.js}"></script>
+</body>
+</html>

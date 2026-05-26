@@ -1,0 +1,222 @@
+/* =========================================================
+   STYLE ADMIN - GESTION DES ECOLIERS COMPACT PRO
+========================================================= */
+:root {
+    --primary-teal: #14b8a6;
+    --primary-teal-dark: #0f766e;
+    --white: #ffffff;
+    --bg-light-surface: #f8fafc;
+    --bg-main: #f1f5f9;
+    --text-slate-dark: #0f172a;
+    --text-muted: #64748b;
+    --border-color-soft: #e2e8f0;
+
+    /* Couleurs de Statuts et d'Alertes */
+    --color-danger-red: #ef4444;
+    --color-danger-bg: #fef2f2;
+    --color-success-green: #10b981;
+    --color-warning-orange: #f59e0b;
+
+    --shadow-card: 0 10px 25px rgba(15, 23, 42, 0.03);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-slate-dark);
+    min-height: 100vh;
+    font-size: 14px;
+}
+
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+}
+/* =========================================================
+   BOUTTON RETOUR
+========================================================= */
+.btn-back-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+    transition: color 0.2s;
+}
+
+.btn-back-link:hover {
+    color: var(--primary-teal);
+}
+
+/* =========================================================
+   BARRE DE FILTRES
+========================================================= */
+.filter-action-bar {
+    height: 50px;
+    background-color: var(--white);
+    border-radius: 12px;
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--border-color-soft);
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    gap: 30px;
+}
+
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.filter-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #475569;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.filter-group select {
+    border: none;
+    background-color: var(--bg-light-surface);
+    height: 34px;
+    padding: 0 10px;
+    border-radius: 8px;
+    font-family: 'Poppins';
+    font-size: 13px;
+    color: var(--text-slate-dark);
+    outline: none;
+    border: 1px solid var(--border-color-soft);
+    cursor: pointer;
+}
+
+/* =========================================================
+   TABLEAU DE DONNÉES
+========================================================= */
+.table-card-container {
+    background-color: var(--white);
+    border-radius: 16px;
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--border-color-soft);
+    overflow: hidden;
+}
+
+.gps-data-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 13.5px;
+}
+
+.gps-data-table th {
+    background-color: var(--bg-light-surface);
+    color: #475569;
+    font-weight: 600;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border-color-soft);
+}
+
+.gps-data-table td {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border-color-soft);
+    vertical-align: middle;
+}
+
+/* Règle d'alerte ID ROUGE pour dette année passée */
+.student-id {
+    font-family: monospace;
+    font-size: 14px;
+    font-weight: 700;
+    color: #334155;
+    background-color: var(--bg-light-surface);
+    padding: 4px 8px;
+    border-radius: 6px;
+}
+
+.student-id.debt-alert {
+    color: var(--color-danger-red) !important;
+    background-color: var(--color-danger-bg);
+    border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+/* Cellules de profil complexes */
+.student-profile-cell {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.std-avatar {
+    width: 40px; height: 40px; border-radius: 10px;
+    background-color: rgba(20, 184, 166, 0.1);
+    color: var(--primary-teal-dark);
+    font-weight: 600; display: flex; align-items: center; justify-content: center;
+}
+.std-avatar.font-orange { background-color: rgba(245, 158, 11, 0.1); color: var(--warning-orange); }
+.std-avatar.font-slate { background-color: #f1f5f9; color: #64748b; }
+
+.std-details { display: flex; flex-direction: column; }
+.std-details .name { font-weight: 600; color: var(--text-slate-dark); }
+.std-details .sub { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+
+/* Montants */
+.amount-paid { font-weight: 600; color: var(--color-success-green); }
+.amount-remaining { font-weight: 600; color: #334155; }
+.amount-remaining.zero { color: #94a3b8; font-weight: 400; }
+.amount-remaining.debt { color: var(--color-warning-orange); }
+
+/* Badges de Statut */
+.status-badge {
+    padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; display: inline-block;
+}
+.status-active { background-color: rgba(16, 185, 129, 0.1); color: var(--color-success-green); }
+.status-abandoned { background-color: rgba(245, 158, 11, 0.1); color: var(--color-warning-orange); }
+.status-excluded { background-color: rgba(100, 116, 139, 0.1); color: #64748b; }
+
+/* =========================================================
+   BOUTONS D'ACTIONS (Supprimer, Exclure, Abandon)
+========================================================= */
+.action-buttons-wrapper {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+}
+
+.btn-table-action {
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--border-color-soft);
+    background-color: var(--white);
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    color: #64748b;
+    transition: all 0.2s;
+}
+
+.btn-table-action:hover { background-color: var(--bg-light-surface); color: var(--text-slate-dark); }
+.btn-table-action.view:hover { color: var(--primary-teal); border-color: var(--primary-teal); }
+.btn-table-action.abandon:hover { color: var(--color-warning-orange); border-color: var(--color-warning-orange); }
+.btn-table-action.exclude:hover { color: #475569; border-color: #475569; }
+.btn-table-action.delete:hover { color: var(--color-danger-red); border-color: var(--color-danger-red); background-color: var(--color-danger-bg); }
+
+.btn-table-action:disabled { opacity: 0.3; cursor: not-allowed; background-color: var(--bg-light-surface); }
+
+/* RESPONSIVE */
+@media (max-width: 1200px) {
+    .filter-action-bar { height: auto; flex-direction: column; align-items: flex-start; padding: 15px; gap: 15px; }
+}

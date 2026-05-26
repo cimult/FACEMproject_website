@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Connexion | Espace Admin FACM</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+    <link rel="stylesheet" th:href="@{/css/login.css}">
+</head>
+<body>
+
+<div class="login-container">
+
+    <div class="login-left">
+        <div class="form-container">
+
+            <div class="form-header">
+                <div class="logo">
+                    <i class="fa-solid fa-hubspot"></i>
+                </div>
+                <h1>Connexion</h1>
+                <p>Espace d'administration et de gestion de la FACM</p>
+            </div>
+
+            <div class="alert error-alert" th:if="${errorMessage}">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                <span th:text="${errorMessage}"></span>
+            </div>
+
+            <div class="alert success-alert" th:if="${param.logout}">
+                <i class="fa-solid fa-circle-check"></i>
+                <span>Déconnexion réussie</span>
+            </div>
+
+            <form th:action="@{/admin}" method="POST" id="loginForm">
+
+                <div class="input-group">
+                    <label for="username">Adresse Email</label>
+                    <div class="input-box">
+                        <i class="fa-solid fa-envelope"></i>
+                        <input type="email" id="username" name="username" placeholder="admin@facm.com" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <div class="label-flex">
+                        <label for="password">Mot de passe</label>
+                        <a href="#">Mot de passe oublié ?</a>
+                    </div>
+                    <div class="input-box">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="password" name="password" placeholder="••••••••" required>
+
+                        <button type="button" id="togglePassword" class="toggle-password">
+                            <i class="fa-solid fa-eye-slash"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="remember-box">
+                    <label>
+                        <input type="checkbox">
+                        Rester connecté
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-login">
+                    <span class="btn-text">Se connecter</span>
+                    <i class="fa-solid fa-arrow-right btn-icon"></i>
+                </button>
+            </form>
+
+
+
+        </div>
+    </div>
+
+    <div class="login-right">
+
+        <div class="top-badge">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>Accès Sécurisé</span>
+        </div>
+
+        <div class="illustration-box">
+            <div class="circle circle-1"></div>
+            <div class="circle circle-2"></div>
+            <i class="fa-solid fa-chart-pie main-icon"></i>
+        </div>
+
+        <div class="presentation-text">
+            <h2>Gestion centralisée de la FACM</h2>
+            <p>
+                Plateforme dédiée à la gestion des activités des clubs, à la validation des contenus publiés, à l’administration des membres du comité ainsi qu’à la gestion des différentes informations relatives aux clubs.
+            </p>
+        </div>
+
+        <div class="features">
+            <div class="feature-card">
+                <i class="fa-solid fa-people-group"></i>
+                <span>Clubs</span>
+            </div>
+            <div class="feature-card">
+                <i class="fa-solid fa-pen-nib"></i>
+                <span>Articles</span>
+            </div>
+            <div class="feature-card">
+                <i class="fa-solid fa-sliders"></i>
+                <span>Gestion</span>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<script th:src="@{/js/login.js}" defer></script>
+
+</body>
+</html>

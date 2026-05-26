@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau de Bord Admin | FACM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+    <link rel="stylesheet" th:href="@{/css/adminPage.css}">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <aside th:replace="fragments/menu :: menu"></aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <main class="main-content">
+
+        <header class="topbar">
+            <div class="topbar-left">
+                <div class="mobile-brand">
+                    <div class="brand-logo">
+                        <i class="fa-solid fa-hubspot"></i>
+                    </div>
+                    <h2>FACM</h2>
+                </div>
+                <div class="topbar-search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Rechercher...">
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="profile-info">
+                    <span class="profile-name">Admin</span>
+                    <div class="avatar">CB</div>
+                </div>
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </header>
+
+        <div class="content-body">
+
+            <div class="welcome-section">
+                <h1>Espace de Gestion de la FACM</h1>
+                <p>Suivez l'activité des clubs, gérez les publications de blogs et supervisez les membres du comité.</p>
+            </div>
+
+            <div class="metrics-grid">
+
+
+                <div class="card-metric">
+                    <div class="metric-icon burundi-red-bg">
+                        <i class="fa-solid fa-newspaper"></i>
+                    </div>
+                    <div class="metric-data">
+                        <h3>0</h3>
+                        <p>Articles Publiés</p>
+                    </div>
+                </div>
+
+                <div class="card-metric">
+                    <div class="metric-icon blue-bg">
+                        <i class="fa-solid fa-id-card"></i>
+                    </div>
+                    <div class="metric-data">
+                        <h3>0</h3>
+                        <p>Membres du Comité</p>
+                    </div>
+                </div>
+                <div class="card-metric">
+                    <div class="metric-icon burundi-green-bg">
+                        <i class="fa-solid fa-shield-heart"></i>
+                    </div>
+                    <div class="metric-data">
+                        <h3>0</h3>
+                        <p>Clubs Actifs</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-layout-row">
+
+                <div class="data-card actions-section">
+                    <div class="help-box">
+                        <h3>Enregistrer une publication ?</h3>
+                        <p>Accédez rapidement aux outils de création pour animer et structurer la fédération.</p>
+                        <button class="btn-primary-action"><i class="fa-solid fa-plus"></i> Publier un blog</button>
+                    </div>
+
+                    <div class="shortcuts-list">
+                        <h4>Raccourcis de configuration</h4>
+                        <a href="#" class="shortcut-link">
+                            <i class="fa-solid fa-circle-plus"></i> Ajouter un nouveau club
+                        </a>
+                        <a href="#" class="shortcut-link">
+                            <i class="fa-solid fa-user-plus"></i> Ajouter un membre du Comite
+                        </a>
+                        <a href="#" class="shortcut-link">
+                            <i class="fa-solid fa-user-plus"></i> Ajouter un partenaire
+                        </a>
+                        <a href="#" class="shortcut-link">
+                            <i class="fa-solid fa-cloud-arrow-up"></i> Téléverser dans la galerie
+                        </a>
+                    </div>
+                </div>
+
+                <div class="data-card table-section">
+                    <div class="card-header">
+                        <h2>Derniers Articles de Blog par Club</h2>
+                        <button class="btn-secondary">Voir tout</button>
+                    </div>
+
+                    <div class="empty-state">
+                        <div class="empty-icon">
+                            <i class="fa-solid fa-feather-pointed"></i>
+                        </div>
+                        <h3>Aucun article trouvé</h3>
+                        <p>Les publications rédigées par les différents clubs s'afficheront ici en temps réel après approbation.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+</div>
+
+<script th:src="@{/js/adminPage.js}"></script>
+</body>
+</html>

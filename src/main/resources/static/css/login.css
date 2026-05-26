@@ -1,0 +1,446 @@
+/* =========================================================
+   VARIABLES & DESIGN SYSTEM ACCORDÉ AU DASHBOARD
+========================================================= */
+:root {
+    --bg-dark-sidebar: #1e293b;
+    --primary-teal: #14b8a6;
+    --primary-teal-dark: #0f766e;
+    --white: #ffffff;
+    --bg-app-light: #f1f5f9;
+    --text-dark: #0f172a;
+    --text-muted: #64748b;
+    --border-color-soft: #e2e8f0;
+    --success: #10b981;
+    --danger: #ef4444;
+    --shadow-global: 0 20px 40px rgba(15, 23, 42, 0.08);
+}
+
+/* =========================================================
+   RESET & FOND DE PAGE PROFESSIONNEL
+========================================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background-color: var(--bg-app-light);
+    overflow-x: hidden;
+    padding: 20px;
+}
+
+body::before,
+body::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--bg-dark-sidebar), rgba(30, 41, 59, 0.7));
+    opacity: 0.12;
+    z-index: 0;
+}
+
+body::before {
+    width: 600px;
+    height: 600px;
+    top: -200px;
+    left: -150px;
+}
+
+body::after {
+    width: 500px;
+    height: 500px;
+    bottom: -150px;
+    right: -100px;
+}
+
+/* =========================================================
+   CONTAINER DE CONNEXION
+========================================================= */
+.login-container {
+    width: 100%;
+    max-width: 1000px;
+    min-height: 620px;
+    background: var(--white);
+    border-radius: 24px;
+    overflow: hidden;
+    display: flex;
+    box-shadow: var(--shadow-global);
+    position: relative;
+    z-index: 1;
+}
+
+/* =========================================================
+   PANNEAU GAUCHE : FORMULAIRE
+========================================================= */
+.login-left {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 50px;
+    background-color: var(--white);
+}
+
+.form-container {
+    width: 100%;
+    max-width: 360px;
+}
+
+.form-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.logo {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 20px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--primary-teal), var(--primary-teal-dark));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    font-size: 26px;
+}
+
+.form-header h1 {
+    font-size: 30px;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+}
+
+.form-header p {
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+/* ALERTES */
+.alert {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    font-size: 13.5px;
+    font-weight: 500;
+}
+
+.error-alert {
+    background: rgba(239, 68, 68, 0.08);
+    color: var(--danger);
+    border: 1px solid rgba(239, 68, 68, 0.15);
+}
+
+.success-alert {
+    background: rgba(16, 185, 129, 0.08);
+    color: var(--success);
+    border: 1px solid rgba(16, 185, 129, 0.15);
+}
+
+/* CHAMPS DE SAISIE */
+.input-group {
+    margin-bottom: 22px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.label-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.label-flex a {
+    text-decoration: none;
+    color: var(--primary-teal-dark);
+    font-size: 12.5px;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.label-flex a:hover {
+    color: var(--primary-teal);
+}
+
+.input-box {
+    position: relative;
+}
+
+.input-box i:first-child {
+    position: absolute;
+    top: 50%;
+    left: 18px;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    font-size: 16px;
+}
+
+.input-box input {
+    width: 100%;
+    height: 52px;
+    border: 1.5px solid var(--border-color-soft);
+    border-radius: 12px;
+    padding: 0 50px;
+    font-size: 14.5px;
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-dark);
+    transition: all 0.2s ease;
+}
+
+.input-box input:focus {
+    outline: none;
+    border-color: var(--primary-teal);
+    box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.1);
+}
+
+.toggle-password {
+    position: absolute;
+    top: 50%;
+    right: 18px;
+    transform: translateY(-50%);
+    border: none;
+    background: none;
+    cursor: pointer;
+    color: #94a3b8;
+    font-size: 16px;
+}
+
+/* CASE À COCHER */
+.remember-box {
+    margin-bottom: 26px;
+}
+
+.remember-box label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-muted);
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.remember-box input {
+    accent-color: var(--primary-teal);
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+/* BOUTON SE CONNECTER */
+.btn-login {
+    width: 100%;
+    height: 52px;
+    border: none;
+    border-radius: 12px;
+    background: var(--primary-teal);
+    color: var(--white);
+    font-size: 15px;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.2s ease;
+}
+
+.btn-login:hover {
+    background-color: var(--primary-teal-dark);
+    box-shadow: 0 8px 16px rgba(20, 184, 166, 0.2);
+}
+
+.btn-login:disabled {
+    background-color: var(--text-muted);
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* =========================================================
+   PANNEAU DROIT : PRESENTATION
+========================================================= */
+.login-right {
+    flex: 1;
+    background-color: var(--bg-dark-sidebar);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 50px;
+    position: relative;
+    overflow: hidden;
+}
+
+.login-right::before {
+    content: "";
+    position: absolute;
+    width: 150%;
+    height: 150%;
+    top: -20%;
+    left: -10%;
+    background: radial-gradient(circle, rgba(20, 184, 166, 0.12) 0%, rgba(30, 41, 59, 0) 70%);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.top-badge {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 10px 16px;
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--primary-teal);
+    font-size: 13px;
+    font-weight: 500;
+    z-index: 2;
+}
+
+.illustration-box {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.02);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 35px;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    z-index: 2;
+}
+
+.main-icon {
+    font-size: 74px;
+    color: var(--primary-teal);
+    z-index: 2;
+}
+
+.circle {
+    position: absolute;
+    border-radius: 50%;
+}
+
+.circle-1 {
+    width: 45px;
+    height: 45px;
+    background: var(--primary-teal);
+    top: 20px;
+    left: 20px;
+    opacity: 0.15;
+}
+
+.circle-2 {
+    width: 35px;
+    height: 35px;
+    background: var(--white);
+    bottom: 25px;
+    right: 25px;
+    opacity: 0.08;
+}
+
+.presentation-text {
+    text-align: center;
+    max-width: 380px;
+    margin-bottom: 35px;
+    z-index: 2;
+}
+
+.presentation-text h2 {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 12px;
+}
+
+.presentation-text p {
+    color: #94a3b8;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.features {
+    display: flex;
+    gap: 15px;
+    z-index: 2;
+}
+
+.feature-card {
+    width: 110px;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 16px 10px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.feature-card i {
+    font-size: 20px;
+    color: var(--primary-teal);
+    margin-bottom: 8px;
+}
+
+.feature-card span {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* =========================================================
+   RESPONSIVE DESIGN ADAPTATIF
+========================================================= */
+@media(max-width: 950px) {
+    body::before,
+    body::after {
+        display: none;
+    }
+
+    .login-container {
+        flex-direction: column;
+        max-width: 480px;
+        min-height: auto;
+    }
+
+    .login-right {
+        display: none;
+    }
+
+    .login-left {
+        width: 100%;
+        padding: 40px 24px;
+    }
+}
+
+@media(max-width: 500px) {
+    body {
+        padding: 0;
+    }
+
+    .login-container {
+        border-radius: 0;
+        min-height: 100vh;
+        justify-content: center;
+    }
+}

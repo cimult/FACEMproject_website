@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau de Bord Admin | FACM</title>
+
+
+    <link rel="stylesheet" th:href="@{/css/adminPage.css}">
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar" th:fragment="menu" >
+    <div class="sidebar-brand">
+        <div class="brand-logo">
+            <i class="fa-solid fa-hubspot"></i>
+        </div>
+        <h2>FACM</h2>
+        <button class="close-sidebar" id="closeSidebar"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <nav class="sidebar-menu">
+        <a th:href="@{/admin/dashboard}" class="menu-item active">
+            <i class="fa-solid fa-chart-pie"></i>
+            <span>Tableau de bord</span>
+        </a>
+        <a href="#" class="menu-item">
+            <i class="fa-solid fa-pen-nib"></i>
+            <span>Publication</span>
+        </a>
+        <a href="#" class="menu-item">
+            <i class="fa-solid fa-people-group"></i>
+            <span>Clubs & Mouvements</span>
+        </a>
+        <a href="#" class="menu-item">
+            <i class="fa-solid fa-user-shield"></i>
+            <span>Personnel</span>
+        </a>
+        <a href="#" class="menu-item">
+            <i class="fa-solid fa-images"></i>
+            <span>Galerie</span>
+        </a>
+        <a th:href="@{/admin/config}"  class="menu-item">
+            <i class="fa-solid fa-sliders"></i>
+            <span>Configuration</span>
+        </a>
+    </nav>
+
+    <div class="sidebar-footer">
+        <form th:action="@{/logout}" method="POST">
+            <button type="submit" class="btn-logout">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                <span>Déconnexion</span>
+            </button>
+        </form>
+    </div>
+</aside>
+
+<script th:src="@{/js/adminPage.js}"></script>
+</body>
+</html>

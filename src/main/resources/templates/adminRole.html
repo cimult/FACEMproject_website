@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FACM Admin | Gestion des Accès Clubs</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+    <link rel="stylesheet" th:href="@{/css/admin_role.css}">
+    <link rel="stylesheet" th:href="@{/css/adminPage.css}">
+    <link rel="stylesheet" th:href="@{/css/alert.css}">
+</head>
+<body>
+
+<div class="dashboard-container">
+    <aside th:replace="fragments/menu :: menu"></aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <main class="main-content">
+
+        <header class="topbar">
+            <div class="topbar-left">
+                <div class="mobile-brand">
+                    <div class="brand-logo">
+                        <i class="fa-solid fa-hubspot"></i>
+                    </div>
+                    <h2>FACM</h2>
+                </div>
+                <div class="topbar-search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Rechercher...">
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="profile-info">
+                    <span class="profile-name">Admin</span>
+                    <div class="avatar">FA</div>
+                </div>
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </header>
+
+        <div class="content-body">
+
+            <div class="welcome-section">
+                <h1>Contrôle des Accès & Rôles</h1>
+                <p>Définissez les privilèges de la fédération et créez les comptes d'accès pour les Présidents des différents clubs.</p>
+            </div>
+
+            <div class="split-role-container">
+
+                <div class="panel-forms-side">
+                    <div class="form-section-box">
+                        <div class="box-header">
+                            <div class="box-icon"><i class="fa-solid fa-user-plus"></i></div>
+                            <div>
+                                <h2>Enregistrer un Responsable de Club</h2>
+                                <p>Attribuez des identifiants et affectez l'étudiant à la gestion d'un club spécifique</p>
+                            </div>
+                        </div>
+                        <div class="alert error-alert" th:if="${errorUser}">
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                            <span th:text="${errorUser}"></span>
+                        </div>
+
+                        <form action="#" method="POST" class="role-form-grid">
+                            <div class="form-group">
+                                <label for="userNom">Nom</label>
+                                <input type="text" id="userNom" name="nom" placeholder="Ex: Bahati" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="userPrenom">Prénom</label>
+                                <input type="text" id="userPrenom" name="prenom" placeholder="Ex: Christian" required>
+                            </div>
+                            <div class="form-group span-2">
+                                <label for="userEmail">Adresse Email</label>
+                                <input type="email" id="userEmail" name="email" placeholder="c.bahati@facm.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="userPassword">Mot de passe initial</label>
+                                <input type="password" id="userPassword" name="password" placeholder="••••••••" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="userPassword">Confirme votre mot de passe</label>
+                                <input type="password" id="userPassword1" name="password" placeholder="••••••••" required>
+                            </div>
+                            <div class="form-group span-2">
+                                <label for="userRole">Attribuer le Rôle Système</label>
+                                <select id="userRole" name="roleId" required>
+                                    <option value="" disabled selected>Sélectionner le niveau de privilège...</option>
+                                    <option th:each="r : ${roles}" th:value="${r.id_role}" th:text="${r.nom}"></option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn-action-primary span-2">
+                                <i class="fa-solid fa-user-check"></i> Activer le Compte Responsable
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="form-divider"></div>
+
+                    <div class="form-section-box">
+                        <div class="box-header">
+                            <div class="box-icon"><i class="fa-solid fa-user-shield"></i></div>
+                            <div>
+                                <h2>Ajouter un Nouveau Rôle</h2>
+                                <p>Définissez un niveau d'accès (Ex: ROLE_PRESIDENT, ROLE_MODERATEUR)</p>
+                            </div>
+                        </div>
+
+                        <div class="alert error-alert" th:if="${errorRole}">
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                            <span th:text="${errorRole}"></span>
+                        </div>
+                        <div class="alert success-alert" th:if="${sucessRole}">
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                            <span th:text="${sucessRole}"></span>
+                        </div>
+
+                        <form th:action="@{/admin/saveRole}" method="POST"  th:object="${roles}" class="role-form-grid">
+                            <div class="form-group span-2">
+                                <label for="roleName">Code du rôle (Identifiant technique)</label>
+                                <input type="text" id="roleName" th-feild="*{nom}" placeholder="Ex: ROLE_PRESIDENT" required>
+                            </div>
+                            <button type="submit" class="btn-action-primary">
+                                <i class="fa-solid fa-plus"></i> Créer le Rôle
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+
+                <div class="panel-visual-side">
+                    <div class="preview-header">
+                        <i class="fa-solid fa-fingerprint"></i>
+                        <span>Sécurité Fédérale</span>
+                    </div>
+
+                    <div class="visual-center-content">
+                        <div class="shield-mockup-icon">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <h3>Cloisonnement des Droits</h3>
+                        <p>Chaque président authentifié est restreint à la publication et modification de contenus de son propre club uniquement.</p>
+                    </div>
+
+                    <div class="modules-pill-row">
+                        <div class="mod-pill">
+                            <i class="fa-solid fa-code"></i>
+                            <a th:href="@{/admin/userAll}" >
+                                <span>Utulisateurs</span>
+                            </a>
+                        </div>
+                        <div class="mod-pill">
+                            <i class="fa-solid fa-chart-simple"></i>
+                            <span>Roles</span>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+</div>
+
+<script th:src="@{/js/adminPage.js}"></script>
+</body>
+</html>

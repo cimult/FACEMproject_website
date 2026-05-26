@@ -1,0 +1,318 @@
+/* =========================================================
+   STYLE ADMIN CONFIGURATION R
+========================================================= */
+:root {
+    --primary-teal: #14b8a6;
+    --primary-teal-dark: #0f766e;
+    --white: #ffffff;
+    --bg-light-surface: #f8fafc;
+    --bg-main: #f1f5f9;
+    --sidebar-dark: #111827;
+    --text-slate-dark: #0f172a;
+    --text-muted: #64748b;
+    --border-color-soft: #e2e8f0;
+
+    --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.02);
+    --shadow-card: 0 10px 25px rgba(15, 23, 42, 0.03);
+}
+
+
+/* =========================================================
+   SPLIT CONTAINER BLOC FORMULAIRES
+========================================================= */
+.split-role-container {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    background-color: var(--white);
+    border-radius: 24px;
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    min-height: 580px;
+    border: 1px solid var(--border-color-soft);
+}
+
+.panel-forms-side {
+    padding: 40px 50px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.form-section-box {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.box-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.box-icon {
+    width: 44px;
+    height: 44px;
+    background-color: rgba(20, 184, 166, 0.08);
+    color: var(--primary-teal);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+.box-header h2 {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.box-header p {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.form-divider {
+    height: 1px;
+    background-color: var(--border-color-soft);
+    width: 100%;
+}
+
+.role-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group.span-2 {
+    grid-column: span 2;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.role-form-grid input, .role-form-grid select {
+    height: 50px;
+    border: 1px solid var(--border-color-soft);
+    border-radius: 10px;
+    padding: 0 14px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    outline: none;
+    background-color: var(--bg-light-surface);
+    width: 100%;
+    transition: all 0.2s ease;
+}
+
+.role-form-grid input:focus, .role-form-grid select:focus {
+    border-color: var(--primary-teal);
+    background-color: var(--white);
+    box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.1);
+}
+
+.btn-action-primary {
+    grid-column: span 2;
+    height: 50px;
+    background-color: var(--primary-teal);
+    color: var(--white);
+    border: none;
+    border-radius: 10px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background 0.2s, opacity 0.2s;
+}
+
+.btn-action-primary:hover {
+    background-color: var(--primary-teal-dark);
+}
+
+/* PANNEAU DROIT VISUEL */
+.panel-visual-side {
+    background: linear-gradient(180deg, rgba(20, 184, 166, 0.02) 0%, rgba(20, 184, 166, 0.06) 100%);
+    border-left: 1px solid var(--border-color-soft);
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.preview-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: var(--white);
+    border: 1px solid var(--border-color-soft);
+    padding: 6px 14px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--primary-teal-dark);
+}
+
+.visual-center-content {
+    text-align: center;
+    max-width: 260px;
+}
+
+.shield-mockup-icon {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background-color: var(--white);
+    color: var(--primary-teal);
+    margin: 0 auto 20px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    box-shadow: 0 10px 25px rgba(20, 184, 166, 0.08);
+}
+
+.visual-center-content h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.visual-center-content p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+.modules-pill-row {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    width: 100%;
+    flex-wrap: wrap;
+}
+
+.mod-pill {
+    background-color: var(--white);
+    padding: 10px 14px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.mod-pill i {
+    color: var(--primary-teal);
+}
+
+/* =========================================================
+   RESPONSIVE DESIGN INTERMÉDIAIRE & MOBILE CLEAN
+========================================================= */
+
+/* Mode Tablette Basse (1024px et moins) */
+@media (max-width: 1024px) {
+    .split-role-container {
+        grid-template-columns: 1fr;
+    }
+    .panel-visual-side {
+        display: none;
+    }
+    .topbar-search {
+        width: 300px;
+    }
+}
+
+/* Mode Smartphone Global (768px et moins) */
+@media (max-width: 768px) {
+    .sidebar {
+        transform: translateX(-100%);
+    }
+
+    /* Modifié pour correspondre à la classe générée par JavaScript */
+    .sidebar.open {
+        transform: translateX(0);
+        box-shadow: 10px 0 30px rgba(15, 23, 42, 0.15);
+    }
+
+    .close-sidebar {
+        display: block;
+    }
+
+    .sidebar-overlay.show {
+        display: block;
+        opacity: 1;
+    }
+
+    .main-content {
+        margin-left: 0;
+    }
+
+    /* Alignement parfait de la barre supérieure */
+    .mobile-brand {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .topbar {
+        padding: 0 20px;
+    }
+
+    .topbar-search {
+        display: none;
+    }
+
+    .profile-name {
+        display: none;
+    }
+
+    .content-body {
+        padding: 20px 15px;
+        gap: 20px;
+    }
+
+    .panel-forms-side {
+        padding: 30px 20px;
+    }
+
+    .role-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group.span-2, .btn-action-primary {
+        grid-column: span 1;
+    }
+
+    .welcome-section h1 {
+        font-size: 20px;
+    }
+}
+
+/* Très petits écrans */
+@media (max-width: 480px) {
+    .topbar-right {
+        gap: 10px;
+    }
+
+    .panel-forms-side {
+        padding: 25px 15px;
+    }
+}
