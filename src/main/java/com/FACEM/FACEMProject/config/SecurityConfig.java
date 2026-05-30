@@ -18,9 +18,7 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                     .requestMatchers("/css/**","/js/**","/img/**").permitAll()
                     .requestMatchers("/admin").permitAll()
-                    .requestMatchers("/admin/config").hasRole("admin")
-                    .requestMatchers("/admin/saveRole").hasRole("admin")
-                    .requestMatchers("/admin/userAll").hasRole("admin")
+                    .requestMatchers("/admin/**").hasRole("admin")
                     .anyRequest().authenticated()
             )
             .formLogin(form -> form

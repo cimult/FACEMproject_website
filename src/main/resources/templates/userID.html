@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fcm</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+    <link rel="stylesheet" th:href="@{/css/userID.css}">
+    <link rel="stylesheet" th:href="@{/css/adminPage.css}">
+    <link rel="stylesheet" th:href="@{/css/alert.css}">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <aside th:replace="~{fragments/menu :: menu}"></aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div class="back-navigation-context">
+                <a th:href="@{/admin/userAll}" class="btn-back-link">
+                    <i class="fa-solid fa-arrow-left"></i> Voir tous les utilisateurs
+                </a>
+            </div>
+
+            <div class="topbar-profile">
+                <div class="profile-info">
+                    <span class="profile-name">Bonjour, Admin</span>
+                    <div class="avatar">AD</div>
+                </div>
+            </div>
+        </header>
+
+        <div class="content-body">
+            <div class="alert error-alert" th:if="${erroruserID}">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                <span th:text="${erroruserID}"></span>
+            </div>
+
+            <div class="profile-header-card">
+                <div class="profile-identity-block">
+                    <div class="large-std-avatar" th:text="${userid != null and userid.nom != null ? #strings.substring(userid.nom,0,1) : ''} + ${userid != null and userid.prenon != null ? #strings.substring(userid.prenon,0,1) : ''}">BC</div>
+                    <div class="identity-text">
+                        <div class="name-row">
+                            <h1 th:text="${userid?.nom} + ' ' + ${userid?.prenon}">Nom et Prénom</h1>
+                            <span th:if="${userid?.is_active}" class="status-badge status-active">Compte Actif</span>
+                            <span th:unless="${userid?.is_active}" class="status-badge status-suspended">Compte Suspendu</span>
+                        </div>
+                        <p class="matricule-tag">Identifiant Système : <span th:text="'USR-' + ${userid?.id_user}">USR-0</span></p>
+                    </div>
+                </div>
+
+                <div class="debt-status-alert-box clean-alert">
+                    <i th:class="${userid?.is_active} ? 'fa-solid fa-circle-check text-green' : 'fa-solid fa-circle-xmark text-red'"></i>
+                    <div>
+                        <h4>Statut d'Authentification</h4>
+                        <p>Statut de sécurité</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detail-layout-grid">
+
+                <div class="info-details-column">
+
+                    <div class="info-card">
+                        <div class="card-title-header">
+                            <i class="fa-regular fa-user"></i>
+                            <h3>Informations Personnelles</h3>
+                        </div>
+                        <div class="details-data-grid">
+                            <div class="data-item">
+                                <h6>Nom de famille</h6>
+                                <p th:text="${userid?.nom}">Nom</p>
+                            </div>
+                            <div class="data-item">
+                                <h6>Prénom</h6>
+                                <p th:text="${userid?.prenon}">Prénom</p>
+                            </div>
+                            <div class="data-item">
+                                <h6>Genre / Sexe</h6>
+                                <p Masculin</p>
+                            </div>
+                            <div class="data-item">
+                                <h6>Rôle Principal</h6>
+                                <p >Rôle</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="card-title-header">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            <h3>Sécurité &amp; Accès Système</h3>
+                        </div>
+                        <div class="details-data-grid">
+                            <div class="data-item span-2">
+                                <h6>Adresse Email (Identifiant de connexion)</h6>
+                                <p>Identifiant masqué pour la sécurité</p>
+                            </div>
+                            <div class="data-item">
+                                <h6>ID Unique (BDD)</h6>
+                                <p>Généré automatiquement</p>
+                            </div>
+                            <div class="data-item">
+                                <h6>Mot de Passe</h6>
+                                <p class="masked-password">••••••••••••</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="financial-history-column">
+
+                    <div class="info-card form-full-height">
+                        <div class="card-title-header">
+                            <i class="fa-solid fa-user-gear"></i>
+                            <h3>Modifier votre mot de passe</h3>
+                        </div>
+
+                        <div class="form-container">
+                            <form th:action="@{/admin/user/changePassword}" method="POST" class="password-form">
+
+                                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+
+                                <div class="data-item field-group">
+                                    <label>Ancien mot de passe</label>
+                                    <div class="input-wrapper">
+                                        <input type="password" id="oldPassword" name="oldPassword" required="required" placeholder="••••••••" />
+                                        <button type="button" class="toggle-password" onclick="togglePasswordVisibility('oldPassword', this)">
+                                            <i class="fa-regular fa-eye"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="data-item field-group">
+                                    <label>Nouveau mot de passe</label>
+                                    <div class="input-wrapper">
+                                        <input type="password" id="newPassword" name="newPassword" required="required" placeholder="••••••••" />
+                                        <button type="button" class="toggle-password" onclick="togglePasswordVisibility('newPassword', this)">
+                                            <i class="fa-regular fa-eye"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="data-item field-group">
+                                    <label>Confirmer le nouveau mot de passe</label>
+                                    <div class="input-wrapper">
+                                        <input type="password" id="confirmPassword" name="confirmPassword" required="required" placeholder="••••••••" />
+                                        <button type="button" class="toggle-password" onclick="togglePasswordVisibility('confirmPassword', this)">
+                                            <i class="fa-regular fa-eye"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="form-action">
+                                    <button type="submit" class="btn-submit-pwd">
+                                        Mettre à jour le mot de passe
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+</div>
+<script th:src="@{/js/adminPage.js}"></script>
+<script>
+    function togglePasswordVisibility(idInput, btn) {
+        const input = document.getElementById(idInput);
+        const icon = btn.querySelector('i');
+        if (input.type === "password") {
+            input.type = "text";
+            icon.classList.remove('fa-regular', 'fa-eye');
+            icon.classList.add('fa-solid', 'fa-eye-slash');
+        } else {
+            input.type = "password";
+            icon.classList.remove('fa-solid', 'fa-eye-slash');
+            icon.classList.add('fa-regular', 'fa-eye');
+        }
+    }
+</script>
+</body>
+</html>

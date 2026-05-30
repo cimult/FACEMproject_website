@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffre-fort des Archives - Fcm</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+    <link rel="stylesheet" th:href="@{/css/archiveAll.css}">
+    <link rel="stylesheet" th:href="@{/css/adminPage.css}">
+    <link rel="stylesheet" th:href="@{/css/alert.css}">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <aside th:replace="~{fragments/menu :: menu}"></aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div class="search-bar-container">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" placeholder="Rechercher une archive..." id="archiveSearchInput">
+            </div>
+
+            <div class="topbar-profile">
+                <div class="profile-info">
+                    <span class="profile-name">Bonjour, Admin</span>
+                    <div class="avatar">AD</div>
+                </div>
+            </div>
+        </header>
+
+        <div class="content-body">
+
+            <div class="archive-management-header">
+                <div class="header-left-meta">
+                    <h1>Gestion des Archives Historiques</h1>
+                    <p>Consultez, filtrez et gérez l'ensemble des documents officiels et pièces justificatives des clubs.</p>
+                </div>
+                <div class="header-right-actions">
+                    <a th:href="@{/admin/archive/add}" class="btn-create-archive">
+                        <i class="fa-solid fa-plus"></i> Consigner une archive
+                    </a>
+                </div>
+            </div>
+
+            <div class="filter-sorting-bar">
+                <form method="GET" th:action="@{/admin/archives}" class="filter-form-layout">
+                    <div class="filter-inputs-group">
+                        <div class="control-item">
+                            <label for="sortDate"><i class="fa-regular fa-calendar-days"></i> Trier par date</label>
+                            <select id="sortDate" name="sortOrder" onchange="this.form.submit()">
+                                <option value="desc" selected>Plus récentes d'abord</option>
+                                <option value="asc">Plus anciennes d'abord</option>
+                            </select>
+                        </div>
+                        <div class="control-item">
+                            <label for="filterClub"><i class="fa-solid fa-filter"></i> Filtrer par club</label>
+                            <select id="filterClub" name="clubId" onchange="this.form.submit()">
+                                <option value="">Tous les clubs</option>
+                                <option value="1">Club Informatique et MultiMedia (C.I.M)</option>
+                                <option value="2">Autre Club</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="total-badge-wrapper">
+                        <span class="items-total-badge"><strong th:text="${archivesCount}">12</strong> documents scellés</span>
+                    </div>
+                </form>
+            </div>
+
+            <div class="archive-cards-grid">
+
+                <div class="archive-item-card" th:each="archive : ${archives}">
+                    <div class="archive-image-wrapper">
+                        <img th:src="@{/images/archive-sample1.jpg}" alt="Aperçu document">
+                        <span class="archive-visibility-tag public-status">Public</span>
+                    </div>
+                    <div class="archive-card-content">
+                        <div class="archive-meta-top">
+                            <span class="archive-club-label">Club Informatique (C.I.M)</span>
+                            <span class="archive-date"><i class="fa-regular fa-clock"></i> 27 Mai 2026</span>
+                        </div>
+                        <h3 class="archive-item-title">Rapport de l'assemblée générale</h3>
+                        <p class="archive-item-description">Compte rendu des résolutions budgétaires, renouvellement de l'infrastructure réseau locale et validation de l'intégration blockchain pour les cotisations.</p>
+
+                        <div class="archive-card-footer">
+                            <div class="footer-info-badges">
+                                <span><i class="fa-regular fa-file-pdf"></i> PDF</span>
+                                <span><i class="fa-solid fa-shield-halved"></i> Signé</span>
+                            </div>
+                            <div class="footer-action-buttons">
+                                <a href="#" class="action-btn edit" title="Modifier"><i class="fa-solid fa-pen-to-square"></i></a>
+                                <button class="action-btn delete" title="Supprimer"><i class="fa-solid fa-trash-can"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="archive-item-card">
+                    <div class="archive-image-wrapper">
+                        <img th:src="@{/images/archive-sample2.jpg}" alt="Aperçu document">
+                        <span class="archive-visibility-tag private-status">Confidentiel</span>
+                    </div>
+                    <div class="archive-card-content">
+                        <div class="archive-meta-top">
+                            <span class="archive-club-label">Club MultiMédia</span>
+                            <span class="archive-date"><i class="fa-regular fa-clock"></i> 14 Mai 2026</span>
+                        </div>
+                        <h3 class="archive-item-title">Charte Graphique & Assets Fast Cash</h3>
+                        <p class="archive-item-description">Dossier contenant tous les logos vectoriels, les bannières publicitaires et les palettes de couleurs éditées pour le projet fintech partenaire.</p>
+
+                        <div class="archive-card-footer">
+                            <div class="footer-info-badges">
+                                <span><i class="fa-regular fa-image"></i> ZIP</span>
+                                <span><i class="fa-solid fa-user-lock"></i> Bureau</span>
+                            </div>
+                            <div class="footer-action-buttons">
+                                <a href="#" class="action-btn edit"><i class="fa-solid fa-pen-to-square"></i></a>
+                                <button class="action-btn delete"><i class="fa-solid fa-trash-can"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="table-pagination-bar">
+                <span class="pagination-info">Affichage de 1 à 2 sur 12 archives</span>
+                <div class="pagination-controls">
+                    <button class="page-nav-btn" disabled><i class="fa-solid fa-chevron-left"></i></button>
+                    <button class="page-num-btn active">1</button>
+                    <button class="page-num-btn">2</button>
+                    <button class="page-num-btn">3</button>
+                    <button class="page-nav-btn"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+</div>
+
+<script th:src="@{/js/adminPage.js}"></script>
+</body>
+</html>

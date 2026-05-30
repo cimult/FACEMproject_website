@@ -17,7 +17,7 @@
 <body>
 
 <div class="dashboard-container">
-    <aside th:replace="fragments/menu :: menu"></aside>
+    <aside th:replace="~{fragments/menu :: menu}"></aside>
 
     <div class="sidebar-overlay" id="sidebarOverlay"></div>
     <main class="main-content">
@@ -54,9 +54,9 @@
                 <p>Définissez les privilèges de la fédération et créez les comptes d'accès pour les Présidents des différents clubs.</p>
             </div>
 
-            <div class="split-role-container">
+            <div class="admin-main-layout">
 
-                <div class="panel-forms-side">
+                <section class="user-section">
                     <div class="form-section-box">
                         <div class="box-header">
                             <div class="box-icon"><i class="fa-solid fa-user-plus"></i></div>
@@ -65,6 +65,7 @@
                                 <p>Attribuez des identifiants et affectez l'étudiant à la gestion d'un club spécifique</p>
                             </div>
                         </div>
+
                         <div class="alert error-alert" th:if="${errorUser}">
                             <i class="fa-solid fa-circle-exclamation"></i>
                             <span th:text="${errorUser}"></span>
@@ -83,35 +84,75 @@
                                 <label for="userEmail">Adresse Email</label>
                                 <input type="email" id="userEmail" name="email" placeholder="c.bahati@facm.com" required>
                             </div>
+
+                            <div class="form-group">
+                                <label for="userSexe">Sexe</label>
+                                <select id="userSexe" name="sexe" required>
+                                    <option value="" disabled selected>Sélectionner...</option>
+                                    <option value="M">Homme</option>
+                                    <option value="F">Femme</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="userRole">Attribuer le Rôle Système</label>
+                                <select id="userRole" name="roleId" required>
+                                    <option value="" disabled selected>Niveau de privilège...</option>
+                                    <option th:each="r : ${roles}" th:value="${r.id_role}" th:text="${r.nom}"></option>
+                                </select>
+                            </div>
                             <div class="form-group">
                                 <label for="userPassword">Mot de passe initial</label>
                                 <input type="password" id="userPassword" name="password" placeholder="••••••••" required>
                             </div>
                             <div class="form-group">
-                                <label for="userPassword">Confirme votre mot de passe</label>
+                                <label for="userPassword1">Confirmez votre mot de passe</label>
                                 <input type="password" id="userPassword1" name="password" placeholder="••••••••" required>
                             </div>
-                            <div class="form-group span-2">
-                                <label for="userRole">Attribuer le Rôle Système</label>
-                                <select id="userRole" name="roleId" required>
-                                    <option value="" disabled selected>Sélectionner le niveau de privilège...</option>
-                                    <option th:each="r : ${roles}" th:value="${r.id_role}" th:text="${r.nom}"></option>
-                                </select>
-                            </div>
+
                             <button type="submit" class="btn-action-primary span-2">
                                 <i class="fa-solid fa-user-check"></i> Activer le Compte Responsable
                             </button>
                         </form>
                     </div>
+                </section>
 
-                    <div class="form-divider"></div>
+                <div class="side-column-layout">
 
-                    <div class="form-section-box">
+                    <section class="security-section">
+                        <div class="preview-header">
+                            <i class="fa-solid fa-fingerprint"></i>
+                            <span>Sécurité Fédérale</span>
+                        </div>
+
+                        <div class="visual-center-content">
+                            <div class="shield-mockup-icon">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </div>
+                            <div>
+                                <h3>Cloisonnement des Droits</h3>
+                                <p>Chaque président authentifié est restreint à la publication de son propre club.</p>
+                            </div>
+                        </div>
+
+                        <div class="modules-pill-row">
+                            <div class="mod-pill">
+                                <i class="fa-solid fa-users-gear"></i>
+                                <a th:href="@{/admin/userAll}"><span>Utilisateurs</span></a>
+                            </div>
+                            <div class="mod-pill">
+                                <i class="fa-solid fa-chart-simple"></i>
+                                <span>Rôles</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="role-section">
                         <div class="box-header">
                             <div class="box-icon"><i class="fa-solid fa-user-shield"></i></div>
                             <div>
                                 <h2>Ajouter un Nouveau Rôle</h2>
-                                <p>Définissez un niveau d'accès (Ex: ROLE_PRESIDENT, ROLE_MODERATEUR)</p>
+                                <p>Définissez un identifiant technique d'accès système</p>
                             </div>
                         </div>
 
@@ -120,52 +161,65 @@
                             <span th:text="${errorRole}"></span>
                         </div>
                         <div class="alert success-alert" th:if="${sucessRole}">
-                            <i class="fa-solid fa-circle-exclamation"></i>
+                            <i class="fa-solid fa-circle-check"></i>
                             <span th:text="${sucessRole}"></span>
                         </div>
 
-                        <form th:action="@{/admin/saveRole}" method="POST"  th:object="${roles}" class="role-form-grid">
-                            <div class="form-group span-2">
-                                <label for="roleName">Code du rôle (Identifiant technique)</label>
-                                <input type="text" id="roleName" th-feild="*{nom}" placeholder="Ex: ROLE_PRESIDENT" required>
+                        <form th:action="@{/admin/saveRole}" method="POST" th:object="${roles}" class="role-side-form">
+                            <div class="form-group">
+                                <label for="roleName">Code du rôle</label>
+                                <input type="text" id="roleName" th:field="*{nom}" placeholder="Ex: ROLE_PRESIDENT" required>
                             </div>
                             <button type="submit" class="btn-action-primary">
                                 <i class="fa-solid fa-plus"></i> Créer le Rôle
                             </button>
                         </form>
-                    </div>
+                    </section>
 
                 </div>
 
-                <div class="panel-visual-side">
-                    <div class="preview-header">
-                        <i class="fa-solid fa-fingerprint"></i>
-                        <span>Sécurité Fédérale</span>
-                    </div>
+            </div>
 
-                    <div class="visual-center-content">
-                        <div class="shield-mockup-icon">
-                            <i class="fa-solid fa-shield-halved"></i>
-                        </div>
-                        <h3>Cloisonnement des Droits</h3>
-                        <p>Chaque président authentifié est restreint à la publication et modification de contenus de son propre club uniquement.</p>
+            <div class="users-list-section">
+                <div class="section-table-header">
+                    <div class="header-titles">
+                        <h2>Comptes Actifs & Utilisateurs</h2>
+                        <p>Vue d'ensemble et révocations des accès de la fédération.</p>
                     </div>
-
-                    <div class="modules-pill-row">
-                        <div class="mod-pill">
-                            <i class="fa-solid fa-code"></i>
-                            <a th:href="@{/admin/userAll}" >
-                                <span>Utulisateurs</span>
-                            </a>
-                        </div>
-                        <div class="mod-pill">
-                            <i class="fa-solid fa-chart-simple"></i>
-                            <span>Roles</span>
-                        </div>
-
-                    </div>
+                    <span class="users-counter-badge"><i class="fa-solid fa-users"></i> <span th:text="${usersCount != null ? usersCount : '0'}">0</span> Éléments</span>
                 </div>
 
+                <div class="modern-table-wrapper">
+                    <table class="facm-data-table">
+                        <thead>
+                        <tr>
+                            <th>Utilisateur</th>
+                            <th>Adresse Email</th>
+                            <th>Rôle système</th>
+                            <th style="text-align: center; width: 120px;">Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="user : ${allUsers}">
+                            <td class="user-identity-cell">
+                                <div class="table-avatar" th:text="${#strings.substring(user.prenom,0,1) + #strings.substring(user.nom,0,1)}">CB</div>
+                                <div class="user-name-meta">
+                                    <strong th:text="${user.prenom + ' ' + user.nom}">Christian Bahati</strong>
+                                    <span>Inscrit récemment</span>
+                                </div>
+                            </td>
+                            <td><span class="user-email-text" th:text="${user.email}">c.bahati@facm.com</span></td>
+                            <td><span class="role-badge" th:text="${user.role != null ? user.role.nom : 'Aucun'}">ROLE_PRESIDENT</span></td>
+                            <td class="actions-cell">
+                                <div class="table-actions-group">
+                                    <a href="#" class="btn-table-edit" title="Modifier"><i class="fa-solid fa-pen-to-square"></i></a>
+                                    <button class="btn-table-delete" title="Révoquer l'accès"><i class="fa-solid fa-trash-can"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
 
         </div>

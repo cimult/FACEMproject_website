@@ -1,0 +1,309 @@
+/* =========================================================
+   STYLE GPS APP - INTERFACE D'AJOUT DE BLOG
+========================================================= */
+:root {
+    --primary-teal: #14b8a6;
+    --primary-teal-dark: #0f766e;
+    --white: #ffffff;
+    --bg-light-surface: #f8fafc;
+    --bg-main: #f1f5f9;
+    --text-slate-dark: #0f172a;
+    --text-muted: #64748b;
+    --border-color-soft: #e2e8f0;
+    --shadow-card: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+}
+
+/* CARTE EN-TÊTE DE LA PAGE */
+.page-header-card {
+    background-color: var(--white);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow-card);
+}
+
+.header-title-block {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.header-icon-box {
+    width: 55px;
+    height: 55px;
+    background-color: rgba(20, 184, 166, 0.1);
+    color: var(--primary-teal-dark);
+    font-size: 22px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header-text h1 {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-slate-dark);
+}
+
+.header-text p {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+/* LAYOUT DE LA GRILLE DU FORMULAIRE */
+.blog-form-container {
+    width: 100%;
+}
+
+.form-grid-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.form-main-column,
+.form-sidebar-column {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* CARTES DU FORMULAIRE */
+.form-card {
+    background-color: var(--white);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow-card);
+}
+
+.card-section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid var(--border-color-soft);
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+}
+
+.card-section-title i {
+    color: var(--primary-teal);
+    font-size: 16px;
+}
+
+.card-section-title h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-slate-dark);
+}
+
+/* CHAMPS DE SAISIE (INPUTS, SELECTS, TEXTAREA) */
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.input-group:last-child {
+    margin-bottom: 0;
+}
+
+.input-group label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #475569;
+}
+
+.input-group input[type="text"],
+.input-group select,
+.input-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    color: var(--text-slate-dark);
+    outline: none;
+    background-color: var(--bg-light-surface);
+    transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+.input-group input:focus,
+.input-group select:focus,
+.input-group textarea:focus {
+    border-color: var(--primary-teal);
+    background-color: var(--white);
+    box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.1);
+}
+
+.input-group textarea {
+    resize: vertical;
+    min-height: 200px;
+}
+
+/* ZONE DE TÉLÉVERSEMENT (DROPZONE IMAGE) */
+.upload-dropzone {
+    border: 2px dashed #cbd5e1;
+    border-radius: 8px;
+    padding: 30px 20px;
+    text-align: center;
+    background-color: var(--bg-light-surface);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+.upload-dropzone:hover {
+    border-color: var(--primary-teal);
+    background-color: rgba(20, 184, 166, 0.02);
+}
+
+.dropzone-icon {
+    font-size: 32px;
+    color: #94a3b8;
+    transition: color 0.2s;
+}
+
+.upload-dropzone:hover .dropzone-icon {
+    color: var(--primary-teal);
+}
+
+.dropzone-text {
+    font-size: 13px;
+    font-weight: 500;
+    color: #475569;
+}
+
+.dropzone-hint {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+/* APERÇU DE L'IMAGE COVER */
+.preview-container {
+    width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border-color-soft);
+    position: relative;
+}
+
+.preview-container img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+}
+
+.btn-remove-preview {
+    width: 100%;
+    padding: 8px;
+    background-color: #ef4444;
+    color: var(--white);
+    border: none;
+    font-family: 'Poppins';
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: center;
+    transition: background-color 0.2s;
+}
+
+.btn-remove-preview:hover {
+    background-color: #dc2626;
+}
+
+/* BARRE D'ACTIONS INFERIEURE */
+.form-actions-bar {
+    margin-top: 24px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 16px;
+    background-color: var(--white);
+    padding: 16px 24px;
+    border-radius: 12px;
+    box-shadow: var(--shadow-card);
+}
+
+.btn-secondary {
+    padding: 12px 20px;
+    background-color: transparent;
+    border: 1px solid #cbd5e1;
+    color: #475569;
+    border-radius: 6px;
+    font-family: 'Poppins';
+    font-weight: 500;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-secondary:hover {
+    background-color: #f1f5f9;
+    color: var(--text-slate-dark);
+}
+
+.btn-primary-teal {
+    padding: 12px 24px;
+    background-color: var(--primary-teal);
+    color: var(--white);
+    border: none;
+    border-radius: 6px;
+    font-family: 'Poppins';
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-primary-teal:hover {
+    background-color: var(--primary-teal-dark);
+}
+
+.btn-primary-teal:active {
+    transform: scale(0.98);
+}
+
+/* =========================================================
+   RESPONSIVE DESIGN
+========================================================= */
+@media (max-width: 1100px) {
+    .form-grid-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .page-header-card {
+        padding: 16px;
+    }
+    .header-title-block {
+        gap: 14px;
+    }
+    .header-icon-box {
+        width: 45px;
+        height: 45px;
+        font-size: 18px;
+    }
+    .form-card {
+        padding: 16px;
+    }
+    .form-actions-bar {
+        flex-direction: column-reverse;
+        align-items: stretch;
+        gap: 10px;
+        padding: 16px;
+    }
+    .btn-secondary, .btn-primary-teal {
+        width: 100%;
+        text-align: center;
+    }
+}

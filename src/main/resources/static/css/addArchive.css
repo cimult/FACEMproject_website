@@ -1,0 +1,322 @@
+/* =========================================================
+   STYLE COFFRE-FORT & ARCHIVES - IDENTITÉ UNIQUE ET ASYMÉTRIQUE
+========================================================= */
+
+:root {
+    --archive-gold: #14b8a6;;          /* Ambre Doré Historique */
+    --archive-gold-dark: #0f766e;     /* Bronze / Doré Foncé */
+    --archive-white: #ffffff;
+    --archive-bg-surface: #fafafa;
+    --archive-navy-dark: #0f172a;     /* Lisibilité sombre */
+    --archive-text-muted: #64748b;
+    --archive-border-gold-soft: #e2e8f0;
+    --archive-shadow: 0 4px 12px -1px rgba(15, 23, 42, 0.04), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
+}
+
+/* CARTE EN-TÊTE DE LA PAGE STYLE HISTORIQUE */
+.archive-header-card {
+    background-color: var(--archive-white);
+    border-radius: 16px;
+    padding: 26px;
+    box-shadow: var(--archive-shadow);
+    margin-bottom: 25px;
+}
+
+.archive-title-block {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.archive-icon-box {
+    width: 55px;
+    height: 55px;
+    background-color: #fafafa;
+    color: var(--archive-gold-dark);
+    font-size: 24px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.archive-header-text h1 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--archive-navy-dark);
+    margin: 0;
+}
+
+.archive-header-text p {
+    font-size: 13px;
+    color: var(--archive-text-muted);
+    margin-top: 3px;
+}
+
+.archive-form-actions {
+    display: flex;
+    gap: 12px;
+}
+
+/* LAYOUT ASYMÉTRIQUE ET INVERSÉ (1fr à gauche, 1.2fr à droite) */
+.archive-form-container {
+    width: 100%;
+}
+
+.archive-grid-layout {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr; /* Colonne étroite à gauche, large à droite */
+    gap: 26px;
+    align-items: start;
+}
+
+.archive-main-column,
+.archive-sidebar-column {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+}
+
+/* DESIGN DES CARTES ARCHIVE AVEC EN-TÊTE TEINTÉ */
+.archive-card {
+    background-color: var(--archive-white);
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: var(--archive-shadow);
+    border: 1px solid #e2e8f0;
+}
+
+.main-text-card {
+    min-height: 480px; /* Force l'équilibre visuel des deux blocs */
+}
+
+.archive-section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #fafafa; /* Fond ambre très doux exclusif aux archives */
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-bottom: 22px;
+    border-left: 3px solid var(--archive-gold);
+}
+
+.archive-section-title i {
+    color: var(--archive-gold);
+    font-size: 14px;
+}
+
+.archive-section-title h3 {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--archive-navy-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0;
+}
+
+/* CHAMPS DE FORMULAIRE ARCHIVES */
+.archive-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 22px;
+}
+
+.archive-input-group:last-child {
+    margin-bottom: 0;
+}
+
+.archive-input-group label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #475569;
+}
+
+.archive-input-group input[type="text"],
+.archive-input-group select,
+.archive-input-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    color: var(--archive-navy-dark);
+    outline: none;
+    background-color: var(--archive-bg-surface);
+    box-sizing: border-box;
+    transition: all 0.2s;
+}
+
+.archive-input-group input:focus,
+.archive-input-group select:focus,
+.archive-input-group textarea:focus {
+    border-color: var(--archive-gold);
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.1);
+}
+
+.archive-input-group textarea {
+    resize: vertical;
+}
+
+/* ZONE TÉLÉVERSEMENT VERSION "SCANNER LINÉAIRE" */
+.archive-scanner-dropzone {
+    border: 2px dashed #cbd5e1;
+    border-radius: 10px;
+    padding: 22px 16px;
+    background-color: var(--archive-bg-surface);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: all 0.2s ease;
+}
+
+.archive-scanner-dropzone:hover {
+    border-color: var(--archive-gold);
+    background-color: #fffdfa;
+}
+
+.archive-dropzone-icon {
+    font-size: 28px;
+    color: #94a3b8;
+    background: #ffffff;
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.archive-scanner-dropzone:hover .archive-dropzone-icon {
+    color: var(--archive-gold);
+}
+
+.archive-dropzone-text-block {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.archive-dropzone-text {
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+    margin: 0;
+}
+
+.archive-dropzone-hint {
+    font-size: 11px;
+    color: var(--archive-text-muted);
+}
+
+/* PREVIEW CONTENEUR */
+.archive-preview-container {
+    width: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    margin-top: 12px;
+}
+
+.archive-preview-container img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    display: block;
+}
+
+.btn-archive-remove {
+    width: 100%;
+    padding: 10px;
+    background-color: #ef4444;
+    color: white;
+    border: none;
+    font-family: 'Poppins';
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-archive-remove:hover {
+    background-color: #dc2626;
+}
+
+/* BUTTONS COFFRE-FORT */
+.btn-archive-secondary {
+    padding: 12px 22px;
+    background-color: transparent;
+    border: 1px solid #cbd5e1;
+    color: #475569;
+    border-radius: 8px;
+    font-family: 'Poppins';
+    font-weight: 500;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-archive-secondary:hover {
+    background-color: #f1f5f9;
+}
+
+.btn-archive-gold {
+    padding: 12px 24px;
+    background-color: var(--archive-gold);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Poppins';
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(217, 119, 6, 0.2);
+    transition: all 0.2s;
+}
+
+.btn-archive-gold:hover {
+    background-color: var(--archive-gold-dark);
+}
+
+.avatar-archive {
+    width: 35px;
+    height: 35px;
+    background-color: var(--archive-gold);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 12px;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+@media (max-width: 1100px) {
+    .archive-grid-layout {
+        grid-template-columns: 1fr; /* Repasse sur une colonne sur tablette */
+    }
+}
+
+@media (max-width: 768px) {
+    .archive-header-card {
+        padding: 18px;
+    }
+
+    .archive-form-actions {
+        width: 100%;
+        flex-direction: column-reverse;
+        gap: 10px;
+        margin-top: 15px;
+    }
+
+    .btn-archive-secondary, .btn-archive-gold {
+        width: 100%;
+        text-align: center;
+    }
+}

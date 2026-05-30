@@ -1,0 +1,383 @@
+/* =========================================================
+   STYLE COFFRE-FORT DES ARCHIVES - DISPOSITION EN CARTES (IMAGE 1)
+========================================================= */
+
+:root {
+    --primary-teal: #14b8a6;
+    --primary-teal-dark: #0f766e;
+    --white: #ffffff;
+    --bg-light-surface: #f8fafc;
+    --bg-main: #f1f5f9;
+    --text-slate-dark: #0f172a;
+    --text-muted: #64748b;
+    --border-color-soft: #e2e8f0;
+    --shadow-card: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+}
+
+/* EN-TÊTE DE GESTION EXCLUSIF */
+.archive-management-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    gap: 20px;
+}
+
+.header-left-meta h1 {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-slate-dark);
+    margin: 0;
+}
+
+.header-left-meta p {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-top: 4px;
+    line-height: 1.5;
+}
+
+.btn-create-archive {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: var(--primary-teal);
+    color: var(--white);
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(20, 184, 166, 0.2);
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-create-archive:hover {
+    background-color: var(--primary-teal-dark);
+}
+
+.btn-create-archive:active {
+    transform: scale(0.98);
+}
+
+/* BARRE DE TRI ET FILTRAGE PAR DATE */
+.filter-sorting-bar {
+    background-color: var(--white);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--border-color-soft);
+}
+
+.filter-form-layout {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.filter-inputs-group {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.control-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.control-item label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.control-item select {
+    padding: 8px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background-color: var(--bg-light-surface);
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    color: var(--text-slate-dark);
+    outline: none;
+    cursor: pointer;
+    min-width: 180px;
+    transition: border-color 0.2s;
+}
+
+.control-item select:focus {
+    border-color: var(--primary-teal);
+}
+
+.items-total-badge {
+    background-color: rgba(20, 184, 166, 0.1);
+    color: var(--primary-teal-dark);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 30px;
+}
+
+/* GRILLE DE CARTES INSPIRÉE DE L'IMAGE 1 */
+.archive-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.archive-item-card {
+    background-color: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--border-color-soft);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.archive-item-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.08);
+}
+
+/* IMAGE ET BADGE COULISSANT */
+.archive-image-wrapper {
+    position: relative;
+    width: 100%;
+    height: 180px;
+    background-color: var(--bg-main);
+    overflow: hidden;
+}
+
+.archive-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.archive-visibility-tag {
+    position: absolute;
+    bottom: 12px;
+    right: 0;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--white);
+    border-radius: 4px 0 0 4px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
+
+/* Couleurs des étiquettes (Similaires aux étiquettes orange de l'image 1) */
+.public-status {
+    background-color: #ff6b00; /* Style Orange vif image 1 */
+}
+
+.private-status {
+    background-color: #64748b;
+}
+
+/* RENDU DU CONTENU TEXTUEL */
+.archive-card-content {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.archive-meta-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.archive-club-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--primary-teal-dark);
+    letter-spacing: 0.5px;
+}
+
+.archive-date {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.archive-item-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-slate-dark);
+    margin: 0 0 10px 0;
+    line-height: 1.4;
+}
+
+.archive-item-description {
+    font-size: 13px;
+    color: #475569;
+    line-height: 1.6;
+    margin: 0 0 20px 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* LE PIED DE LA CARTE : BADGES TECHNIQUES ET ACTIONS */
+.archive-card-footer {
+    margin-top: auto;
+    border-top: 1px solid #f1f5f9;
+    padding-top: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-info-badges {
+    display: flex;
+    gap: 8px;
+}
+
+.footer-info-badges span {
+    background-color: var(--bg-light-surface);
+    border: 1px solid #e2e8f0;
+    color: #475569;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 8px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.footer-action-buttons {
+    display: flex;
+    gap: 6px;
+}
+
+.action-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.2s;
+    text-decoration: none;
+}
+
+.action-btn.edit {
+    background-color: rgba(20, 184, 166, 0.08);
+    color: var(--primary-teal-dark);
+}
+
+.action-btn.edit:hover {
+    background-color: var(--primary-teal);
+    color: var(--white);
+}
+
+.action-btn.delete {
+    background-color: #fef2f2;
+    color: #ef4444;
+}
+
+.action-btn.delete:hover {
+    background-color: #ef4444;
+    color: var(--white);
+}
+
+/* BARRE DE PAGINATION STANDARDISÉE */
+.table-pagination-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-color-soft);
+}
+
+.pagination-info {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.pagination-controls {
+    display: flex;
+    gap: 6px;
+}
+
+.page-nav-btn,
+.page-num-btn {
+    min-width: 32px;
+    height: 32px;
+    border: 1px solid var(--border-color-soft);
+    background-color: var(--white);
+    border-radius: 6px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: #475569;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+}
+
+.page-num-btn.active {
+    background-color: var(--primary-teal);
+    border-color: var(--primary-teal);
+    color: var(--white);
+}
+
+.page-num-btn:hover:not(.active),
+.page-nav-btn:hover:not(:disabled) {
+    background-color: var(--bg-light-surface);
+    color: var(--text-slate-dark);
+}
+
+.page-nav-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .archive-management-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+    .btn-create-archive {
+        width: 100%;
+        justify-content: center;
+    }
+    .filter-form-layout {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .filter-inputs-group {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .control-item select {
+        width: 100%;
+    }
+}

@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Membres du Comité | FACM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+    <link rel="stylesheet" th:href="@{/css/adminPage.css}">
+    <link rel="stylesheet" th:href="@{/css/personel.css}">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <aside th:replace="fragments/menu :: menu"></aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div class="topbar-left">
+                <div class="mobile-brand">
+                    <div class="brand-logo"><i class="fa-solid fa-hubspot"></i></div>
+                    <h2>FACM</h2>
+                </div>
+                <div class="topbar-search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Rechercher un membre ou un rôle...">
+                </div>
+            </div>
+            <div class="topbar-right">
+                <div class="profile-info">
+                    <span class="profile-name">Admin</span>
+                    <div class="avatar">CB</div>
+                </div>
+                <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </header>
+
+        <div class="content-body">
+            <div class="welcome-section welcome-split-header">
+                <div class="welcome-text-left">
+                    <h1>Membres des Comités de Direction</h1>
+                    <p>Gérez les équipes dirigeantes, attribuez les rôles et suivez les périodes de validité des mandats.</p>
+                </div>
+
+                <div class="filter-group-topbar">
+                    <span class="badge-count-total-inline">Trier selon la date du mandat</span>
+                    <div class="form-date-grid-inline">
+                        <div class="form-group-inline">
+                            <label for="sortDateDebut">Début <span class="required">*</span></label>
+                            <input type="date" id="sortDateDebut" class="facm-date-picker-sm" required>
+                        </div>
+                        <div class="form-group-inline">
+                            <label for="sortDateFin">Fin <span class="required">*</span></label>
+                            <input type="date" id="sortDateFin" class="facm-date-picker-sm" required>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="committee-split-layout">
+
+                <div class="cards-display-container">
+                    <div class="section-meta-header">
+                        <h2>Structures actives & Dirigeants</h2>
+                        <span class="badge-count-total">5 membre(s) enregistré(s)</span>
+                    </div>
+
+                    <div class="committee-carousel-wrapper">
+                        <div class="committee-cards-grid">
+
+                            <div class="committee-profile-card">
+                                <div class="card-actions-floating">
+                                    <a href="#" class="btn-card-action edit" title="Modifier"><i class="fa-solid fa-pen"></i></a>
+                                    <a href="#" class="btn-card-action delete" title="Supprimer"><i class="fa-solid fa-trash-can"></i></a>
+                                </div>
+                                <div class="card-profile-header">
+                                    <div class="avatar-wrapper">
+                                        <div class="std-avatar">BC</div>
+                                    </div>
+                                    <span class="acm-badge-pill">Club Informatique</span>
+                                </div>
+                                <div class="card-profile-body">
+                                    <h3>Bahati Christian</h3>
+                                    <p class="member-role-title">Président</p>
+                                    <span class="member-email-text"><i class="fa-regular fa-envelope"></i> chris@gmail.com</span>
+                                </div>
+                                <div class="card-profile-footer">
+                                    <div class="mandate-badge">
+                                        <i class="fa-regular fa-calendar-days"></i>
+                                        <span>Mandat : 2025 - 2026</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="committee-profile-card">
+                                <div class="card-actions-floating">
+                                    <a href="#" class="btn-card-action edit" title="Modifier"><i class="fa-solid fa-pen"></i></a>
+                                    <a href="#" class="btn-card-action delete" title="Supprimer"><i class="fa-solid fa-trash-can"></i></a>
+                                </div>
+                                <div class="card-profile-header">
+                                    <div class="avatar-wrapper">
+                                        <div class="std-avatar">AB</div>
+                                    </div>
+                                    <span class="acm-badge-pill">Club Informatique</span>
+                                </div>
+                                <div class="card-profile-body">
+                                    <h3>Alice Brown</h3>
+                                    <p class="member-role-title">Vice-Présidente</p>
+                                    <span class="member-email-text"><i class="fa-regular fa-envelope"></i> alice@gmail.com</span>
+                                </div>
+                                <div class="card-profile-footer">
+                                    <div class="mandate-badge">
+                                        <i class="fa-regular fa-calendar-days"></i>
+                                        <span>Mandat : 2025 - 2026</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="committee-profile-card">
+                                <div class="card-actions-floating">
+                                    <a href="#" class="btn-card-action edit" title="Modifier"><i class="fa-solid fa-pen"></i></a>
+                                    <a href="#" class="btn-card-action delete" title="Supprimer"><i class="fa-solid fa-trash-can"></i></a>
+                                </div>
+                                <div class="card-profile-header">
+                                    <div class="avatar-wrapper">
+                                        <div class="std-avatar">BC</div>
+                                    </div>
+                                    <span class="acm-badge-pill">Club Informatique</span>
+                                </div>
+                                <div class="card-profile-body">
+                                    <h3>Bahati Christian</h3>
+                                    <p class="member-role-title">Président</p>
+                                    <span class="member-email-text"><i class="fa-regular fa-envelope"></i> chris@gmail.com</span>
+                                </div>
+                                <div class="card-profile-footer">
+                                    <div class="mandate-badge">
+                                        <i class="fa-regular fa-calendar-days"></i>
+                                        <span>Mandat : 2025 - 2026</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="committee-profile-card">
+                                <div class="card-actions-floating">
+                                    <a href="#" class="btn-card-action edit" title="Modifier"><i class="fa-solid fa-pen"></i></a>
+                                    <a href="#" class="btn-card-action delete" title="Supprimer"><i class="fa-solid fa-trash-can"></i></a>
+                                </div>
+                                <div class="card-profile-header">
+                                    <div class="avatar-wrapper">
+                                        <div class="std-avatar">AB</div>
+                                    </div>
+                                    <span class="acm-badge-pill">Club Informatique</span>
+                                </div>
+                                <div class="card-profile-body">
+                                    <h3>Alice Brown</h3>
+                                    <p class="member-role-title">Vice-Présidente</p>
+                                    <span class="member-email-text"><i class="fa-regular fa-envelope"></i> alice@gmail.com</span>
+                                </div>
+                                <div class="card-profile-footer">
+                                    <div class="mandate-badge">
+                                        <i class="fa-regular fa-calendar-days"></i>
+                                        <span>Mandat : 2025 - 2026</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="facm-pagination-wrapper">
+                        <div class="pagination-info">
+                            Défilez horizontalement pour tout voir <i class="fa-solid fa-arrow-right-long"></i>
+                        </div>
+                    </div>
+
+                    <div class="committee-carousel-wrapper">
+                        <div class="committee-cards-grid">
+
+                            <div class="committee-profile-card">
+                                <div class="card-actions-floating">
+                                    <a href="#" class="btn-card-action edit" title="Modifier"><i class="fa-solid fa-pen"></i></a>
+                                    <a href="#" class="btn-card-action delete" title="Supprimer"><i class="fa-solid fa-trash-can"></i></a>
+                                </div>
+                                <div class="card-profile-header">
+                                    <div class="avatar-wrapper">
+                                        <div class="std-avatar">BC</div>
+                                    </div>
+                                    <span class="acm-badge-pill">Club Informatique</span>
+                                </div>
+                                <div class="card-profile-body">
+                                    <h3>Bahati Christian</h3>
+                                    <p class="member-role-title">Président</p>
+                                    <span class="member-email-text"><i class="fa-regular fa-envelope"></i> chris@gmail.com</span>
+                                </div>
+                                <div class="card-profile-footer">
+                                    <div class="mandate-badge">
+                                        <i class="fa-regular fa-calendar-days"></i>
+                                        <span>Mandat : 2025 - 2026</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="committee-profile-card">
+                                <div class="card-actions-floating">
+                                    <a href="#" class="btn-card-action edit" title="Modifier"><i class="fa-solid fa-pen"></i></a>
+                                    <a href="#" class="btn-card-action delete" title="Supprimer"><i class="fa-solid fa-trash-can"></i></a>
+                                </div>
+                                <div class="card-profile-header">
+                                    <div class="avatar-wrapper">
+                                        <div class="std-avatar">AB</div>
+                                    </div>
+                                    <span class="acm-badge-pill">Club Informatique</span>
+                                </div>
+                                <div class="card-profile-body">
+                                    <h3>Alice Brown</h3>
+                                    <p class="member-role-title">Vice-Présidente</p>
+                                    <span class="member-email-text"><i class="fa-regular fa-envelope"></i> alice@gmail.com</span>
+                                </div>
+                                <div class="card-profile-footer">
+                                    <div class="mandate-badge">
+                                        <i class="fa-regular fa-calendar-days"></i>
+                                        <span>Mandat : 2025 - 2026</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="committee-profile-card">
+                                <div class="card-actions-floating">
+                                    <a href="#" class="btn-card-action edit" title="Modifier"><i class="fa-solid fa-pen"></i></a>
+                                    <a href="#" class="btn-card-action delete" title="Supprimer"><i class="fa-solid fa-trash-can"></i></a>
+                                </div>
+                                <div class="card-profile-header">
+                                    <div class="avatar-wrapper">
+                                        <div class="std-avatar">BC</div>
+                                    </div>
+                                    <span class="acm-badge-pill">Club Informatique</span>
+                                </div>
+                                <div class="card-profile-body">
+                                    <h3>Bahati Christian</h3>
+                                    <p class="member-role-title">Président</p>
+                                    <span class="member-email-text"><i class="fa-regular fa-envelope"></i> chris@gmail.com</span>
+                                </div>
+                                <div class="card-profile-footer">
+                                    <div class="mandate-badge">
+                                        <i class="fa-regular fa-calendar-days"></i>
+                                        <span>Mandat : 2025 - 2026</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="committee-profile-card">
+                                <div class="card-actions-floating">
+                                    <a href="#" class="btn-card-action edit" title="Modifier"><i class="fa-solid fa-pen"></i></a>
+                                    <a href="#" class="btn-card-action delete" title="Supprimer"><i class="fa-solid fa-trash-can"></i></a>
+                                </div>
+                                <div class="card-profile-header">
+                                    <div class="avatar-wrapper">
+                                        <div class="std-avatar">AB</div>
+                                    </div>
+                                    <span class="acm-badge-pill">Club Informatique</span>
+                                </div>
+                                <div class="card-profile-body">
+                                    <h3>Alice Brown</h3>
+                                    <p class="member-role-title">Vice-Présidente</p>
+                                    <span class="member-email-text"><i class="fa-regular fa-envelope"></i> alice@gmail.com</span>
+                                </div>
+                                <div class="card-profile-footer">
+                                    <div class="mandate-badge">
+                                        <i class="fa-regular fa-calendar-days"></i>
+                                        <span>Mandat : 2025 - 2026</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="facm-pagination-wrapper">
+                        <div class="pagination-info">
+                            Défilez horizontalement pour tout voir <i class="fa-solid fa-arrow-right-long"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="data-card form-sticky-section">
+                    <div class="form-header-title">
+                        <h2><i class="fa-solid fa-user-plus"></i> Affecter un dirigeant du comité</h2>
+                    </div>
+
+                    <form action="#" method="POST" class="facm-form" enctype="multipart/form-data" onsubmit="return false;">
+                        <div class="form-group">
+                            <label for="fullName">Nom complet <span class="required">*</span></label>
+                            <input type="text" id="fullName" placeholder="Ex: Christian Bahati" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="acmSelect">ACM Rattaché <span class="required">*</span></label>
+                            <select id="acmSelect" class="facm-custom-select" required>
+                                <option value="" disabled selected>Choisir la structure...</option>
+                                <option value="1">Club Informatique</option>
+                                <option value="2">Club Multimédia</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="roleName">Rôle / Fonction <span class="required">*</span></label>
+                            <input type="text" id="roleName" placeholder="Ex: Trésorier, Secrétaire..." required>
+                        </div>
+
+                        <div class="form-date-grid">
+                            <div class="form-group">
+                                <label for="dateDebut">Début Mandat <span class="required">*</span></label>
+                                <input type="date" id="dateDebut" class="facm-date-picker" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="dateFin">Fin Mandat <span class="required">*</span></label>
+                                <input type="date" id="dateFin" class="facm-date-picker" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Photo officielle du dirigeant</label>
+                            <div class="avatar-upload-zone">
+                                <i class="fa-solid fa-camera-retro upload-icon"></i>
+                                <p>Glissez ou <span>parcourez</span> vos fichiers</p>
+                                <input type="file" accept="image/*">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-submit-committee">
+                            <i class="fa-solid fa-user-shield"></i> Enregistrer l'affectation au comité
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </main>
+</div>
+
+<script th:src="@{/js/adminPage.js}"></script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 /* =========================================================
-   STYLE ADMIN CONFIGURATION R
+   STYLE GESTION ACCÈS - SECTIONS ISOLÉES ET RESPONSIVE TOTAL
 ========================================================= */
 :root {
     --primary-teal: #14b8a6;
@@ -16,28 +16,53 @@
     --shadow-card: 0 10px 25px rgba(15, 23, 42, 0.03);
 }
 
-
-/* =========================================================
-   SPLIT CONTAINER BLOC FORMULAIRES
-========================================================= */
-.split-role-container {
+/* ARCHITECTURE EN GRILLE (60% / 40%) */
+.admin-main-layout {
     display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
-    background-color: var(--white);
-    border-radius: 24px;
-    box-shadow: var(--shadow-card);
-    overflow: hidden;
-    min-height: 580px;
-    border: 1px solid var(--border-color-soft);
+    grid-template-columns: 6fr 4fr;
+    gap: 30px; /* Marge d'espacement entre la colonne gauche et droite */
+    margin-bottom: 30px;
+    align-items: start;
 }
 
-.panel-forms-side {
-    padding: 40px 50px;
+/* Colonne de droite verticale */
+.side-column-layout {
     display: flex;
     flex-direction: column;
-    gap: 30px;
+    gap: 30px; /* Marge d'espacement verticale entre Sécurité et Formulaire Rôle */
 }
 
+/* DESIGN INDÉPENDANT DE CHAQUE COMPOSANT CARD */
+.user-section, .security-section, .role-section {
+    background-color: var(--white);
+    border-radius: 20px;
+    border: 1px solid var(--border-color-soft);
+    box-shadow: var(--shadow-card);
+    box-sizing: border-box;
+}
+
+/* Section Utilisateur (Prend toute la partie gauche) */
+.user-section {
+    padding: 40px;
+}
+
+/* Section de Sécurité Fédérale (Haut droit) */
+.security-section {
+    padding: 30px 24px;
+    background: linear-gradient(180deg, rgba(20, 184, 166, 0.02) 0%, rgba(20, 184, 166, 0.04) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    text-align: center;
+}
+
+/* Section Ajouter un rôle (Bas droit) */
+.role-section {
+    padding: 35px 24px;
+}
+
+/* EN-TÊTES ET CONTENUS DE FORMULAIRE */
 .form-section-box {
     display: flex;
     flex-direction: column;
@@ -47,40 +72,45 @@
 .box-header {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 14px;
 }
 
 .box-icon {
-    width: 44px;
-    height: 44px;
+    width: 42px;
+    height: 42px;
     background-color: rgba(20, 184, 166, 0.08);
     color: var(--primary-teal);
     border-radius: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 18px;
+    font-size: 16px;
+    flex-shrink: 0;
 }
 
 .box-header h2 {
-    font-size: 18px;
+    font-size: 17px;
     font-weight: 600;
+    color: var(--text-slate-dark);
+    margin: 0;
 }
 
 .box-header p {
-    font-size: 13px;
+    font-size: 12px;
     color: var(--text-muted);
+    margin: 3px 0 0 0;
 }
 
-.form-divider {
-    height: 1px;
-    background-color: var(--border-color-soft);
-    width: 100%;
-}
-
+/* ALIGNEMENT GRILLE DES INPUTS */
 .role-form-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.role-side-form {
+    display: flex;
+    flex-direction: column;
     gap: 16px;
 }
 
@@ -100,219 +130,197 @@
     color: #334155;
 }
 
-.role-form-grid input, .role-form-grid select {
-    height: 50px;
+.role-form-grid input, .role-form-grid select, .role-side-form input {
+    height: 46px;
     border: 1px solid var(--border-color-soft);
     border-radius: 10px;
     padding: 0 14px;
     font-family: 'Poppins', sans-serif;
-    font-size: 14px;
+    font-size: 13.5px;
     outline: none;
     background-color: var(--bg-light-surface);
     width: 100%;
+    color: var(--text-slate-dark);
     transition: all 0.2s ease;
 }
 
-.role-form-grid input:focus, .role-form-grid select:focus {
+.role-form-grid input:focus, .role-form-grid select:focus, .role-side-form input:focus {
     border-color: var(--primary-teal);
     background-color: var(--white);
-    box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.1);
+    box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.08);
 }
 
 .btn-action-primary {
-    grid-column: span 2;
-    height: 50px;
+    height: 46px;
     background-color: var(--primary-teal);
     color: var(--white);
     border: none;
     border-radius: 10px;
     font-family: 'Poppins', sans-serif;
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 600;
     cursor: pointer;
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    transition: background 0.2s, opacity 0.2s;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-action-primary.span-2 {
+    grid-column: span 2;
 }
 
 .btn-action-primary:hover {
     background-color: var(--primary-teal-dark);
 }
 
-/* PANNEAU DROIT VISUEL */
-.panel-visual-side {
-    background: linear-gradient(180deg, rgba(20, 184, 166, 0.02) 0%, rgba(20, 184, 166, 0.06) 100%);
-    border-left: 1px solid var(--border-color-soft);
-    padding: 40px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    align-items: center;
-}
-
+/* VISUELS DE LA SECTION SÉCURITÉ FÉDÉRALE */
 .preview-header {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     background-color: var(--white);
     border: 1px solid var(--border-color-soft);
-    padding: 6px 14px;
+    padding: 4px 12px;
     border-radius: 30px;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 600;
     color: var(--primary-teal-dark);
+    box-shadow: var(--shadow-soft);
 }
 
 .visual-center-content {
-    text-align: center;
-    max-width: 260px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-align: left;
+    width: 100%;
 }
 
 .shield-mockup-icon {
-    width: 100px;
-    height: 100px;
-    border-radius: 50%;
+    width: 54px;
+    height: 54px;
+    border-radius: 12px;
     background-color: var(--white);
     color: var(--primary-teal);
-    margin: 0 auto 20px auto;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 32px;
-    box-shadow: 0 10px 25px rgba(20, 184, 166, 0.08);
+    font-size: 22px;
+    box-shadow: 0 8px 20px rgba(20, 184, 166, 0.06);
+    flex-shrink: 0;
 }
 
 .visual-center-content h3 {
-    font-size: 16px;
+    font-size: 14px;
     font-weight: 600;
-    margin-bottom: 6px;
+    margin: 0 0 4px 0;
+    color: var(--text-slate-dark);
 }
 
 .visual-center-content p {
-    font-size: 13px;
+    font-size: 11.5px;
     color: var(--text-muted);
     line-height: 1.5;
+    margin: 0;
 }
 
 .modules-pill-row {
     display: flex;
-    gap: 10px;
+    gap: 8px;
     justify-content: center;
     width: 100%;
-    flex-wrap: wrap;
 }
 
 .mod-pill {
     background-color: var(--white);
-    padding: 10px 14px;
-    border-radius: 12px;
+    padding: 6px 12px;
+    border-radius: 8px;
     display: flex;
     align-items: center;
-    gap: 8px;
-    font-size: 12px;
+    gap: 6px;
+    font-size: 11.5px;
     font-weight: 500;
     box-shadow: var(--shadow-soft);
-    border: 1px solid rgba(226, 232, 240, 0.8);
+    border: 1px solid var(--border-color-soft);
 }
 
-.mod-pill i {
-    color: var(--primary-teal);
-}
+.mod-pill a { text-decoration: none; color: inherit; }
+.mod-pill i { color: var(--primary-teal); }
 
 /* =========================================================
-   RESPONSIVE DESIGN INTERMÉDIAIRE & MOBILE CLEAN
+   SECTION TABLEAU UTILISATEURS
 ========================================================= */
+.users-list-section {
+    background-color: var(--white);
+    border-radius: 20px;
+    padding: 30px;
+    border: 1px solid var(--border-color-soft);
+    box-shadow: var(--shadow-card);
+}
 
-/* Mode Tablette Basse (1024px et moins) */
+.section-table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    border-bottom: 1px solid #f1f5f9;
+    padding-bottom: 16px;
+}
+
+.header-titles h2 { font-size: 18px; font-weight: 600; color: var(--text-slate-dark); margin: 0; }
+.header-titles p { font-size: 13px; color: var(--text-muted); margin: 4px 0 0 0; }
+.users-counter-badge { background-color: rgba(20, 184, 166, 0.08); color: var(--primary-teal-dark); font-size: 12px; font-weight: 600; padding: 6px 14px; border-radius: 30px; }
+.modern-table-wrapper { width: 100%; overflow-x: auto; }
+.facm-data-table { width: 100%; border-collapse: collapse; }
+.facm-data-table th { background-color: var(--bg-light-surface); color: #475569; font-size: 11px; font-weight: 600; text-transform: uppercase; padding: 14px 18px; border-bottom: 1px solid var(--border-color-soft); }
+.facm-data-table td { padding: 16px 18px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+.user-identity-cell { display: flex; align-items: center; gap: 12px; }
+.table-avatar { width: 38px; height: 38px; background-color: rgba(20, 184, 166, 0.1); color: var(--primary-teal-dark); font-weight: 600; font-size: 13px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.user-name-meta strong { display: block; color: var(--text-slate-dark); }
+.user-name-meta span { display: block; font-size: 11px; color: var(--text-muted); }
+.role-badge { display: inline-block; background-color: var(--bg-light-surface); border: 1px solid var(--border-color-soft); color: #334155; font-size: 11px; font-weight: 500; padding: 4px 10px; border-radius: 6px; }
+.table-actions-group { display: flex; justify-content: center; gap: 8px; }
+.btn-table-edit, .btn-table-delete { width: 32px; height: 32px; border-radius: 6px; display: flex; align-items: center; justify-content: center; border: none; cursor: pointer; }
+.btn-table-edit { background-color: rgba(20, 184, 166, 0.06); color: var(--primary-teal-dark); }
+.btn-table-delete { background-color: #fef2f2; color: #ef4444; }
+
+/* =========================================================
+   RESPONSIVE DESIGN (SÉCURITÉ CONSERVÉE & SUPPORT MOBILE)
+========================================================= */
 @media (max-width: 1024px) {
-    .split-role-container {
-        grid-template-columns: 1fr;
-    }
-    .panel-visual-side {
-        display: none;
-    }
-    .topbar-search {
-        width: 300px;
+    .admin-main-layout {
+        grid-template-columns: 1fr; /* Passage sur une seule colonne */
     }
 }
 
-/* Mode Smartphone Global (768px et moins) */
 @media (max-width: 768px) {
-    .sidebar {
-        transform: translateX(-100%);
-    }
+    .sidebar { transform: translateX(-100%); }
+    .sidebar.open { transform: translateX(0); }
+    .main-content { margin-left: 0; }
+    .mobile-brand { display: flex; }
+    .menu-toggle { display: block; }
+    .topbar-search, .profile-name { display: none; }
 
-    /* Modifié pour correspondre à la classe générée par JavaScript */
-    .sidebar.open {
-        transform: translateX(0);
-        box-shadow: 10px 0 30px rgba(15, 23, 42, 0.15);
-    }
+    .content-body { padding: 20px 15px; }
+    .user-section { padding: 30px 20px; }
 
-    .close-sidebar {
-        display: block;
-    }
+    .role-form-grid { grid-template-columns: 1fr; }
+    .form-group.span-2, .btn-action-primary.span-2 { grid-column: span 1; }
+    .section-table-header { flex-direction: column; align-items: flex-start; gap: 12px; }
 
-    .sidebar-overlay.show {
-        display: block;
-        opacity: 1;
-    }
-
-    .main-content {
-        margin-left: 0;
-    }
-
-    /* Alignement parfait de la barre supérieure */
-    .mobile-brand {
-        display: flex;
-    }
-
-    .menu-toggle {
-        display: block;
-    }
-
-    .topbar {
-        padding: 0 20px;
-    }
-
-    .topbar-search {
-        display: none;
-    }
-
-    .profile-name {
-        display: none;
-    }
-
-    .content-body {
-        padding: 20px 15px;
-        gap: 20px;
-    }
-
-    .panel-forms-side {
+    /* MAINTENU VISIBLE SUR MOBILE : Alignements et espacements harmonisés */
+    .security-section {
         padding: 30px 20px;
+        align-items: center;
     }
-
-    .role-form-grid {
-        grid-template-columns: 1fr;
+    .visual-center-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 12px;
     }
-
-    .form-group.span-2, .btn-action-primary {
-        grid-column: span 1;
-    }
-
-    .welcome-section h1 {
-        font-size: 20px;
-    }
-}
-
-/* Très petits écrans */
-@media (max-width: 480px) {
-    .topbar-right {
-        gap: 10px;
-    }
-
-    .panel-forms-side {
-        padding: 25px 15px;
+    .shield-mockup-icon {
+        margin: 0 auto;
     }
 }

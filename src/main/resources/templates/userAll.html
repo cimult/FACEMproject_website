@@ -46,9 +46,6 @@
                     <h1>Gestion des Utilisateurs</h1>
                     <p>Ativez ou désactivez les profils et attribuez les niveaux d'accès au système.</p>
                 </div>
-                <div class="legend-box">
-                    <span class="legend-item"><span class="dot-red"></span> Dette année précédente</span>
-                </div>
             </div>
 
             <div class="filter-action-bar">
@@ -67,8 +64,8 @@
                     <thead>
                     <tr>
                         <th>Nom complet</th>
-                        <th>Roles</th>
                         <th>Adresse mail</th>
+                        <th>Roles</th>
                         <th>Statut</th>
                         <th class="text-center">Actions</th>
                     </tr>
@@ -85,12 +82,15 @@
                                 </div>
                             </div>
                         </td>
-                        <td th:text="${u.role?.nom}" >admin</td>
                         <td th:text="${u.email}" >chris@gmail.com</td>
+                        <td th:text="${u.role?.nom}" >admin</td>
                         <td><span class="status-badge status-active" th:text="${u.is_active==1 ? 'Actif' : 'Non actif' }" ></span></td>
                         <td>
                             <div class="action-buttons-wrapper">
-                                <button class="btn-table-action view" title="Voir toutes les information du profil"><i class="fa-regular fa-eye"></i></button>
+                                <form th:action="@{/admin/user}" method="post" >
+                                    <input type="hidden" name="id" th:value="${u.id_user}" />
+                                    <button class="btn-table-action view" title="Voir toutes les information du profil"><i class="fa-regular fa-eye"  ></i></button>
+                                </form>
                                 <button class="btn-table-action exclude" title="change de statut"><i class="fa-solid fa-user-slash"></i></button>
                                 <button class="btn-table-action delete" title="Supprimer définitivement/cette action est ireverssible"><i class="fa-regular fa-trash-can"></i></button>
                             </div>

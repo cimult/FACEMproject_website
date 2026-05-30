@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Archiver un Document - Fcm</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+    <link rel="stylesheet" th:href="@{/css/addArchive.css}">
+    <link rel="stylesheet" th:href="@{/css/adminPage.css}">
+    <link rel="stylesheet" th:href="@{/css/alert.css}">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <aside th:replace="~{fragments/menu :: menu}"></aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div class="back-navigation-context">
+                <a th:href="@{/admin/archives}" class="btn-back-link">
+                    <i class="fa-solid fa-arrow-left"></i> Retour au coffre des archives
+                </a>
+            </div>
+
+            <div class="topbar-profile">
+                <div class="profile-info">
+                    <span class="profile-name">Bonjour, Admin</span>
+                    <div class="avatar-archive">ARC</div>
+                </div>
+            </div>
+        </header>
+
+        <div class="content-body">
+
+            <div class="alert error-alert" th:if="${errorArchive}">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                <span th:text="${errorArchive}">Une erreur est survenue lors de la mise en archive</span>
+            </div>
+
+            <div class="archive-header-card">
+                <div class="archive-title-block">
+                    <div class="archive-icon-box">
+                        <i class="fa-solid fa-box-archive"></i>
+                    </div>
+                    <div class="archive-header-text">
+                        <h1>Registre des Archives par Club</h1>
+                        <p>Consignez de manière sécurisée les documents administratifs, rapports et visuels historiques.</p>
+                    </div>
+                    <div class="archive-form-actions">
+                        <button type="reset" form="archiveForm" class="btn-archive-secondary">Annuler</button>
+                        <button type="submit" form="archiveForm" class="btn-archive-gold">Sceller l'archive</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="archive-form-container">
+                <form id="archiveForm" th:action="@{/admin/archive/add}" method="POST" enctype="multipart/form-data" class="modern-archive-form">
+
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+
+                    <div class="archive-grid-layout">
+
+                        <div class="archive-sidebar-column">
+
+                            <div class="archive-card">
+                                <div class="archive-section-title">
+                                    <i class="fa-regular fa-image"></i>
+                                    <h3>Document Numérisé</h3>
+                                </div>
+
+                                <div class="archive-scanner-dropzone" onclick="document.getElementById('archiveImage').click()">
+                                    <i class="fa-solid fa-file-arrow-up archive-dropzone-icon"></i>
+                                    <div class="archive-dropzone-text-block">
+                                        <p class="archive-dropzone-text">Charger la pièce justificative</p>
+                                        <span class="archive-dropzone-hint">PNG, JPG ou JPEG (Max 8Mo)</span>
+                                    </div>
+                                    <input type="file" id="archiveImage" name="imageFile" accept="image/*" required style="display: none;" onchange="previewArchiveImage(this)" />
+                                </div>
+
+                                <div id="archivePreviewContainer" class="archive-preview-container" style="display: none;">
+                                    <img id="archivePreview" src="#" alt="Aperçu du document" />
+                                    <button type="button" class="btn-archive-remove" onclick="removeArchivePreview()">Détacher le document</button>
+                                </div>
+                            </div>
+
+                            <div class="archive-card">
+                                <div class="archive-section-title">
+                                    <i class="fa-solid fa-sliders"></i>
+                                    <h3>Indexation & Origine</h3>
+                                </div>
+
+                                <div class="archive-input-group">
+                                    <label for="archiveClub">Club propriétaire</label>
+                                    <select id="archiveClub" name="clubId" required>
+                                        <option value="" disabled selected>Attribuer à un club...</option>
+                                        <option value="1">Club Informatique et MultiMedia (C.I.M)</option>
+                                        <option value="2">Autre Club</option>
+                                    </select>
+                                </div>
+
+                                <div class="archive-input-group">
+                                    <label for="archivePrivacy">Niveau de visibilité</label>
+                                    <select id="archivePrivacy" name="visibilite" required>
+                                        <option value="Public">Public (Visible sur le site)</option>
+                                        <option value="Interne">Interne (Comité uniquement)</option>
+                                        <option value="Confidentiel">Confidentiel (Administration)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="archive-main-column">
+                            <div class="archive-card main-text-card">
+                                <div class="archive-section-title">
+                                    <i class="fa-solid fa-paragraph"></i>
+                                    <h3>Contenu du Registre</h3>
+                                </div>
+
+                                <div class="archive-input-group">
+                                    <label for="archiveName">Nom / Titre de l'archive</label>
+                                    <input type="text" id="archiveName" name="nom" required placeholder="Ex: Rapport financier annuel révisé - Session Mai..." />
+                                </div>
+
+                                <div class="archive-input-group">
+                                    <label for="archiveDescription">Description archivistique / Notes de synthèse</label>
+                                    <textarea id="archiveDescription" name="description" rows="12" required placeholder="Décrivez de manière claire et concise le contexte de ce document, les décisions majeures associées et l'historique de sa création..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </form>
+            </div>
+
+        </div>
+    </main>
+</div>
+
+<script th:src="@{/js/adminPage.js}"></script>
+<script>
+    function previewArchiveImage(input) {
+        const previewContainer = document.getElementById('archivePreviewContainer');
+        const previewImage = document.getElementById('archivePreview');
+        const dropzone = document.querySelector('.archive-scanner-dropzone');
+
+        if (input.files && input.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                previewImage.src = e.target.result;
+                previewContainer.style.display = 'block';
+                dropzone.style.display = 'none';
+            }
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+
+    function removeArchivePreview() {
+        const previewContainer = document.getElementById('archivePreviewContainer');
+        const dropzone = document.querySelector('.archive-scanner-dropzone');
+        const fileInput = document.getElementById('archiveImage');
+
+        fileInput.value = '';
+        previewContainer.style.display = 'none';
+        dropzone.style.display = 'flex';
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des ACM | FACM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+    <link rel="stylesheet" th:href="@{/css/adminPage.css}">
+    <link rel="stylesheet" th:href="@{/css/acmAll.css}">
+</head>
+<body>
+
+<div class="dashboard-container">
+
+    <aside th:replace="fragments/menu :: menu"></aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div class="topbar-left">
+                <div class="mobile-brand">
+                    <div class="brand-logo"><i class="fa-solid fa-hubspot"></i></div>
+                    <h2>FACM</h2>
+                </div>
+                <div class="topbar-search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Rechercher un club...">
+                </div>
+            </div>
+            <div class="topbar-right">
+                <div class="profile-info">
+                    <span class="profile-name">Admin</span>
+                    <div class="avatar">CB</div>
+                </div>
+                <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </header>
+
+        <div class="content-body">
+            <div class="welcome-section">
+                <h1>Gestion des ACM (Clubs & Mouvements)</h1>
+                <p>Consultez la liste des structures actives ou enregistrez un nouvel ACM au sein de la fédération.</p>
+            </div>
+
+            <div class="acm-grid-layout">
+
+                <div class="data-card list-section">
+                    <div class="card-header-acm">
+                        <div class="header-title-wrapper">
+                            <h2><i class="fa-solid fa-shield-heart"></i> Liste des ACM</h2>
+                            <span class="badge-count-total">2 enregistré(s)</span>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="facm-table">
+                            <thead>
+                            <tr>
+                                <th>Logo</th>
+                                <th>Nom du Club</th>
+                                <th>Site Web</th>
+                                <th class="text-center">Comité</th>
+                                <th class="text-center">Actions</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr>
+                                <td class="logo-column">
+                                    <img src="https://placehold.co/150x150/14b8a6/ffffff?text=CIM"
+                                         alt="Logo CIM"
+                                         class="acm-logo-img"
+                                         onerror="this.onerror=null; this.src='https://placehold.co/150x150/f1f5f9/64748b?text=No+Logo';">
+                                </td>
+                                <td>
+                                    <span class="acm-name-text">Club Informatique & MultiMedia</span>
+                                </td>
+                                <td>
+                                    <a href="#" class="acm-site-link"><i class="fa-solid fa-link"></i> Visiter le site</a>
+                                </td>
+                                <td class="text-center">
+                                    <a href="#" class="btn-view-committee" title="Voir les membres du comité">
+                                        <i class="fa-solid fa-users-gear"></i> Membres
+                                    </a>
+                                </td>
+                                <td class="text-center">
+                                    <div class="action-buttons-wrapper">
+                                        <a href="#" class="btn-table-action edit" title="Modifier"><i class="fa-regular fa-pen-to-square"></i></a>
+                                        <a href="#" class="btn-table-action delete" title="Supprimer"><i class="fa-regular fa-trash-can"></i></a>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="logo-column">
+                                    <img src="https://placehold.co/150x150/0f766e/ffffff?text=AED"
+                                         alt="Logo AED"
+                                         class="acm-logo-img"
+                                         onerror="this.onerror=null; this.src='https://placehold.co/150x150/f1f5f9/64748b?text=No+Logo';">
+                                </td>
+                                <td>
+                                    <span class="acm-name-text">Association des Étudiants en Droit</span>
+                                </td>
+                                <td>
+                                    <span class="text-muted-none">Aucun</span>
+                                </td>
+                                <td class="text-center">
+                                    <a href="#" class="btn-view-committee">
+                                        <i class="fa-solid fa-users-gear"></i> Membres
+                                    </a>
+                                </td>
+                                <td class="text-center">
+                                    <div class="action-buttons-wrapper">
+                                        <a href="#" class="btn-table-action edit" title="Modifier"><i class="fa-regular fa-pen-to-square"></i></a>
+                                        <a href="#" class="btn-table-action delete" title="Supprimer"><i class="fa-regular fa-trash-can"></i></a>
+                                    </div>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="facm-pagination">
+                        <div class="pagination-info">
+                            Affichage de <span>1</span> à <span>2</span> sur <span>2</span> ACM
+                        </div>
+                        <div class="pagination-buttons">
+                            <a href="#" class="btn-page prev disabled">
+                                <i class="fa-solid fa-chevron-left"></i>
+                            </a>
+                            <a href="#" class="btn-page num active">1</a>
+                            <a href="#" class="btn-page num">2</a>
+                            <a href="#" class="btn-page next">
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="data-card form-section">
+                    <div class="card-header-acm">
+                        <h2><i class="fa-solid fa-circle-plus"></i> Nouvel ACM</h2>
+                    </div>
+
+                    <form action="#" method="POST" class="facm-form" enctype="multipart/form-data" onsubmit="return false;">
+                        <div class="form-group">
+                            <label for="nom">Nom du Club / Mouvement <span class="required">*</span></label>
+                            <input type="text" id="nom" placeholder="Ex: Club Informatique et MultiMedia" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="siteWeb">Site Web <span class="optional">(Facultatif)</span></label>
+                            <div class="input-icon-wrapper">
+                                <i class="fa-solid fa-globe"></i>
+                                <input type="url" id="siteWeb" placeholder="Ex: https://cim-ult.com">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="logo">Logo de l'ACM <span class="required">*</span></label>
+                            <div class="file-drop-zone">
+                                <i class="fa-solid fa-cloud-arrow-up file-icon"></i>
+                                <p>Glissez votre logo ici ou <span>parcourez</span></p>
+                                <input type="file" id="logo" accept="image/*" required>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-submit-form">
+                            <i class="fa-solid fa-floppy-disk"></i> Enregistrer l'ACM
+                        </button>
+                    </form>
+                </div>
+
+            </div> </div>
+    </main>
+</div>
+
+<script th:src="@{/js/adminPage.js}"></script>
+</body>
+</html>
