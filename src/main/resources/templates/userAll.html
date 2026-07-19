@@ -33,7 +33,7 @@
 
             <div class="topbar-profile">
                 <div class="profile-info">
-                    <span class="profile-name">Bonjour, Admin</span>
+                    <span class="profile-name">Admin</span>
                     <div class="avatar">AD</div>
                 </div>
             </div>
@@ -57,6 +57,11 @@
                         <option value="abandon">Non actif</option>
                     </select>
                 </div>
+            </div>
+
+            <div class="alert error-alert" th:if="${errorsAll}">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                <span th:text="${errorsAll}"></span>
             </div>
 
             <div class="table-card-container">
@@ -84,7 +89,10 @@
                         </td>
                         <td th:text="${u.email}" >chris@gmail.com</td>
                         <td th:text="${u.role?.nom}" >admin</td>
-                        <td><span class="status-badge status-active" th:text="${u.is_active==1 ? 'Actif' : 'Non actif' }" ></span></td>
+                        <td>
+                            <span th:if="${u?.is_active}" class="status-badge status-active">Compte Actif</span>
+                            <span th:unless="${u?.is_active}" class="status-badge status-suspended">Compte Suspendu</span>
+                        </td>
                         <td>
                             <div class="action-buttons-wrapper">
                                 <form th:action="@{/admin/user}" method="post" >

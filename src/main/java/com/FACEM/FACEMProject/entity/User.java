@@ -23,6 +23,8 @@ public class User implements UserDetails {
     private String email;
     private String password;
     private Boolean is_active=true;
+    @Column(name = "sexe")
+    private String sexe;
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "id_role",nullable = false)
     private Role role;

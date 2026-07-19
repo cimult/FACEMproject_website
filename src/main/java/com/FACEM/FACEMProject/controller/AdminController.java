@@ -4,6 +4,9 @@ import com.FACEM.FACEMProject.entity.Role;
 import com.FACEM.FACEMProject.entity.User;
 import com.FACEM.FACEMProject.repository.RoleRepository;
 import com.FACEM.FACEMProject.repository.UserRepository;
+import com.FACEM.FACEMProject.service.RoleService;
+import com.FACEM.FACEMProject.service.UserServise;
+import org.apache.tomcat.util.modeler.modules.ModelerSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -18,6 +21,11 @@ public class AdminController {
     private UserRepository userRepository;
     @Autowired
     private RoleRepository roleRepository;
+    @Autowired
+    private RoleService roleService;
+    @Autowired
+    private UserServise userServise;
+
     @GetMapping("/admin/dashboard")
     public String adminPage(){
         return "adminPage";
@@ -33,12 +41,30 @@ public class AdminController {
     @PostMapping("/admin/saveRole")
     public String saveRole(@ModelAttribute("role") Role role, RedirectAttributes redirectAttributes){
         try {
-            roleRepository.save(role);
+            roleService.saveRole(role);
             redirectAttributes.addFlashAttribute("successRole", "Le rôle a été enregistré avec succès !");
         }catch (Exception e){
             redirectAttributes.addFlashAttribute("errorRole", "Une erreur est survenue lors de l'enregistrement du rôle.");
         }
         return "redirect:/admin/config";
+    }
+    @PostMapping("/admin/saveUser")
+    public String saveUser(@ModelAttribute("user") User user,RedirectAttributes redirectAttributes,@RequestParam("passwordCorrect") String passwordCorrect){
+        try {
+            if(userServise.passwordCorrect(user.getPassword(),passwordCorrect)){
+                userServise.saveUser(user);
+                redirectAttributes.addFlashAttribute("sucesUser","l'utilisateur "+user.getNom()+" a ete enregistre avec suces");
+
+            }
+            else
+                redirectAttributes.addFlashAttribute("errorUser","le mot de passe ne correspond pas");
+
+        }catch (Exception e){
+            redirectAttributes.addFlashAttribute("errorUser","EChec d'enregistrement de l'utilisateur "+user.getNom());
+            //System.err.println(e);
+        }
+
+    return "redirect:/admin/config";
     }
     @GetMapping("/admin/userAll")
     public String userAll(Model model){
@@ -49,14 +75,14 @@ public class AdminController {
     @PostMapping("/admin/user")
     public String showUser(@RequestParam("id") Long id, Model model, RedirectAttributes redirectAttributes) {
         if (id == null) {
-            redirectAttributes.addFlashAttribute("errorRole", "Aucun utilisateur sélectionné.");
+            redirectAttributes.addFlashAttribute("errorsAll", "Aucun utilisateur sélectionné.");
             return "redirect:/admin/userAll";
         }
         try {
             var user = userRepository.findById(id).orElse(null);
 
             if (user == null) {
-                redirectAttributes.addFlashAttribute("errorRole", "Cet utilisateur n'existe pas.");
+                redirectAttributes.addFlashAttribute("errorsAll", "Cet utilisateur n'existe pas.");
                 return "redirect:/admin/userAll";
             }
 
@@ -64,7 +90,7 @@ public class AdminController {
             return "userID";
 
         } catch (Exception e) {
-            redirectAttributes.addFlashAttribute("errorRole", "Une erreur technique est survenue.");
+            redirectAttributes.addFlashAttribute("errorsAll", "Une erreur technique est survenue.");
             return "redirect:/admin/userAll";
         }
     }
@@ -92,6 +118,12 @@ public class AdminController {
     @GetMapping("/admin/archiveAll")
     public String ArchiveAll(){
         return "archiveAll";
+    }
+
+    @PostMapping("admin/user/changePassword")
+    public String changePassword(RedirectAttributes redirectAttributes){
+        redirectAttributes.addFlashAttribute("errorsAll","Impossible de change le mot de passe de l'utilisateur cette fonctionalite n'est pas encore disponible ");
+        return "redirect:/admin/userAll";
     }
 
 }

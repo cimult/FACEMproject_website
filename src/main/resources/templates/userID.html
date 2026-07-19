@@ -54,7 +54,7 @@
                             <span th:if="${userid?.is_active}" class="status-badge status-active">Compte Actif</span>
                             <span th:unless="${userid?.is_active}" class="status-badge status-suspended">Compte Suspendu</span>
                         </div>
-                        <p class="matricule-tag">Identifiant Système : <span th:text="'USR-' + ${userid?.id_user}">USR-0</span></p>
+                        <p class="matricule-tag">Identifiant Système : <span >null</span></p>
                     </div>
                 </div>
 
@@ -87,11 +87,11 @@
                             </div>
                             <div class="data-item">
                                 <h6>Genre / Sexe</h6>
-                                <p Masculin</p>
+                                <p th:text="${userid?.sexe}" > Masculin</p>
                             </div>
                             <div class="data-item">
                                 <h6>Rôle Principal</h6>
-                                <p >Rôle</p>
+                                <p th:text="${userid?.role.nom}" >null</p>
                             </div>
                         </div>
                     </div>
@@ -104,7 +104,7 @@
                         <div class="details-data-grid">
                             <div class="data-item span-2">
                                 <h6>Adresse Email (Identifiant de connexion)</h6>
-                                <p>Identifiant masqué pour la sécurité</p>
+                                <p th:text="${userid?.email}" >null</p>
                             </div>
                             <div class="data-item">
                                 <h6>ID Unique (BDD)</h6>
@@ -112,7 +112,7 @@
                             </div>
                             <div class="data-item">
                                 <h6>Mot de Passe</h6>
-                                <p class="masked-password">••••••••••••</p>
+                                <p class="masked-password">null</p>
                             </div>
                         </div>
                     </div>

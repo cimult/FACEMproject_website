@@ -30,10 +30,6 @@
                     </div>
                     <h2>FACM</h2>
                 </div>
-                <div class="topbar-search">
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                    <input type="text" placeholder="Rechercher...">
-                </div>
             </div>
 
             <div class="topbar-right">
@@ -70,19 +66,23 @@
                             <i class="fa-solid fa-circle-exclamation"></i>
                             <span th:text="${errorUser}"></span>
                         </div>
+                        <div class="alert success-alert" th:if="${sucesUser}">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span th:text="${sucesUser}"></span>
+                        </div>
 
-                        <form action="#" method="POST" class="role-form-grid">
+                        <form th:action="@{/admin/saveUser}" method="POST" th:object="${user}" class="role-form-grid">
                             <div class="form-group">
                                 <label for="userNom">Nom</label>
                                 <input type="text" id="userNom" name="nom" placeholder="Ex: Bahati" required>
                             </div>
                             <div class="form-group">
                                 <label for="userPrenom">Prénom</label>
-                                <input type="text" id="userPrenom" name="prenom" placeholder="Ex: Christian" required>
+                                <input type="text" id="userPrenom" name="prenon" placeholder="Ex: Christian" required>
                             </div>
                             <div class="form-group span-2">
                                 <label for="userEmail">Adresse Email</label>
-                                <input type="email" id="userEmail" name="email" placeholder="c.bahati@facm.com" required>
+                                <input type="email" id="userEmail" name="email" placeholder="c.bahati@gmail.com" required>
                             </div>
 
                             <div class="form-group">
@@ -96,7 +96,7 @@
 
                             <div class="form-group">
                                 <label for="userRole">Attribuer le Rôle Système</label>
-                                <select id="userRole" name="roleId" required>
+                                <select id="userRole" name="role" required>
                                     <option value="" disabled selected>Niveau de privilège...</option>
                                     <option th:each="r : ${roles}" th:value="${r.id_role}" th:text="${r.nom}"></option>
                                 </select>
@@ -107,7 +107,7 @@
                             </div>
                             <div class="form-group">
                                 <label for="userPassword1">Confirmez votre mot de passe</label>
-                                <input type="password" id="userPassword1" name="password" placeholder="••••••••" required>
+                                <input type="password" id="userPassword1" name="passwordCorrect" placeholder="••••••••" required>
                             </div>
 
                             <button type="submit" class="btn-action-primary span-2">
@@ -122,7 +122,7 @@
                     <section class="security-section">
                         <div class="preview-header">
                             <i class="fa-solid fa-fingerprint"></i>
-                            <span>Sécurité Fédérale</span>
+                            <span>Sécurité</span>
                         </div>
 
                         <div class="visual-center-content">
@@ -131,7 +131,7 @@
                             </div>
                             <div>
                                 <h3>Cloisonnement des Droits</h3>
-                                <p>Chaque président authentifié est restreint à la publication de son propre club.</p>
+                                <p>Chaque club authentifié est restreint à ces propres droits.</p>
                             </div>
                         </div>
 
@@ -139,10 +139,6 @@
                             <div class="mod-pill">
                                 <i class="fa-solid fa-users-gear"></i>
                                 <a th:href="@{/admin/userAll}"><span>Utilisateurs</span></a>
-                            </div>
-                            <div class="mod-pill">
-                                <i class="fa-solid fa-chart-simple"></i>
-                                <span>Rôles</span>
                             </div>
                         </div>
                     </section>
@@ -162,13 +158,13 @@
                         </div>
                         <div class="alert success-alert" th:if="${sucessRole}">
                             <i class="fa-solid fa-circle-check"></i>
-                            <span th:text="${sucessRole}"></span>
+                            <span th:text="${successRole}"></span>
                         </div>
 
                         <form th:action="@{/admin/saveRole}" method="POST" th:object="${roles}" class="role-side-form">
                             <div class="form-group">
                                 <label for="roleName">Code du rôle</label>
-                                <input type="text" id="roleName" th:field="*{nom}" placeholder="Ex: ROLE_PRESIDENT" required>
+                                <input type="text" id="roleName" name="nom" placeholder="Ex: ROLE_PRESIDENT" required>
                             </div>
                             <button type="submit" class="btn-action-primary">
                                 <i class="fa-solid fa-plus"></i> Créer le Rôle
@@ -180,47 +176,6 @@
 
             </div>
 
-            <div class="users-list-section">
-                <div class="section-table-header">
-                    <div class="header-titles">
-                        <h2>Comptes Actifs & Utilisateurs</h2>
-                        <p>Vue d'ensemble et révocations des accès de la fédération.</p>
-                    </div>
-                    <span class="users-counter-badge"><i class="fa-solid fa-users"></i> <span th:text="${usersCount != null ? usersCount : '0'}">0</span> Éléments</span>
-                </div>
-
-                <div class="modern-table-wrapper">
-                    <table class="facm-data-table">
-                        <thead>
-                        <tr>
-                            <th>Utilisateur</th>
-                            <th>Adresse Email</th>
-                            <th>Rôle système</th>
-                            <th style="text-align: center; width: 120px;">Actions</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        <tr th:each="user : ${allUsers}">
-                            <td class="user-identity-cell">
-                                <div class="table-avatar" th:text="${#strings.substring(user.prenom,0,1) + #strings.substring(user.nom,0,1)}">CB</div>
-                                <div class="user-name-meta">
-                                    <strong th:text="${user.prenom + ' ' + user.nom}">Christian Bahati</strong>
-                                    <span>Inscrit récemment</span>
-                                </div>
-                            </td>
-                            <td><span class="user-email-text" th:text="${user.email}">c.bahati@facm.com</span></td>
-                            <td><span class="role-badge" th:text="${user.role != null ? user.role.nom : 'Aucun'}">ROLE_PRESIDENT</span></td>
-                            <td class="actions-cell">
-                                <div class="table-actions-group">
-                                    <a href="#" class="btn-table-edit" title="Modifier"><i class="fa-solid fa-pen-to-square"></i></a>
-                                    <button class="btn-table-delete" title="Révoquer l'accès"><i class="fa-solid fa-trash-can"></i></button>
-                                </div>
-                            </td>
-                        </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
 
         </div>
     </main>
