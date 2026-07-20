@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Contact | FACEM</title>
+<meta name="description" content="Contactez FACEM pour rejoindre un club, proposer un partenariat ou poser une question sur la vie associative de l'Université du Lac Tanganyika."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/css/style.css"/>
+</head>
+<body data-page="contact.html">
+<a href="#main" class="skip-link">Aller au contenu</a>
+<header class="site-header" id="site-header"></header>
+
+<main id="main">
+
+  <section class="hero" style="padding-bottom:0;">
+    <div class="container">
+      <span class="eyebrow">Restons en contact</span>
+      <h1 class="display-xl mt-2 max-w-lg">Construisons ensemble <br/><span class="italic-accent">le campus de demain.</span></h1>
+      <p class="body-lg mt-2 max-w-md">Que vous souhaitiez rejoindre un club, proposer un partenariat ou simplement poser une question, l'équipe FACEM vous répond rapidement.</p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container grid grid-2" style="align-items:start;">
+
+      <form class="card reveal" id="contact-form">
+        <h2 class="headline-md mb-3">Envoyez-nous un message</h2>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="c-name">Nom complet</label>
+            <input type="text" id="c-name" name="nom" required/>
+          </div>
+          <div class="form-field">
+            <label for="c-email">E-mail universitaire</label>
+            <input type="email" id="c-email" name="email" required/>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="c-subject">Objet</label>
+          <select id="c-subject" name="objet">
+            <option>Rejoindre un club</option>
+            <option>Proposer un nouveau club</option>
+            <option>Partenariat</option>
+            <option>Presse / Médias</option>
+            <option>Autre question</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="c-message">Votre message</label>
+          <textarea id="c-message" name="message" required placeholder="Comment pouvons-nous vous aider ?"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Envoyer le message</button>
+        <div class="form-success" id="contact-form-success">Merci ! Votre message a bien été envoyé, nous revenons vers vous très vite.</div>
+      </form>
+
+      <div class="reveal">
+        <div class="card mb-3">
+          <div class="flex gap-md mb-3" style="align-items:flex-start;">
+            <svg class="icon" style="width:1.6em;height:1.6em;color:var(--color-secondary);" viewBox="0 0 24 24"><path d="M12 21s7-6.6 7-12a7 7 0 10-14 0c0 5.4 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            <div>
+              <h3 class="headline-md" style="font-size:1.1rem;">Campus de l'ULT</h3>
+              <p class="body-md" id="contact-address"></p>
+            </div>
+          </div>
+          <div class="flex gap-md mb-3" style="align-items:flex-start;">
+            <svg class="icon" style="width:1.6em;height:1.6em;color:var(--color-secondary);" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+            <div>
+              <h3 class="headline-md" style="font-size:1.1rem;">E-mail</h3>
+              <p class="body-md" id="contact-email"></p>
+            </div>
+          </div>
+          <div class="flex gap-md" style="align-items:flex-start;">
+            <svg class="icon" style="width:1.6em;height:1.6em;color:var(--color-secondary);" viewBox="0 0 24 24"><path d="M4 5c0 8.5 6.5 15 15 15l3-4-6-3-2 2c-2.5-1.2-4.3-3-5.5-5.5l2-2-3-6z"/></svg>
+            <div>
+              <h3 class="headline-md" style="font-size:1.1rem;">Téléphone</h3>
+              <p class="body-md" id="contact-phone"></p>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="background:var(--color-primary);color:#fff;">
+          <p class="label" style="color:var(--color-secondary-dim);">Heures d'ouverture</p>
+          <p class="body-md mt-1" style="color:rgba(255,255,255,0.85);" id="contact-hours"></p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="glass-card newsletter-panel reveal">
+        <h2 class="display-lg">Restez <span class="underline-accent">informés</span></h2>
+        <p class="body-lg mx-auto" style="max-width:480px;">Les dernières actualités et rendez-vous des clubs, chaque mois dans votre boîte mail.</p>
+        <form data-newsletter-form>
+          <input type="email" placeholder="Votre adresse e-mail" required/>
+          <button type="submit" class="btn btn-primary">S'abonner</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/pages/contact.js"></script>
+<script>
+  document.getElementById("contact-address").textContent = SITE_CONFIG.address;
+  document.getElementById("contact-email").textContent = SITE_CONFIG.email;
+  document.getElementById("contact-phone").textContent = SITE_CONFIG.phone;
+  document.getElementById("contact-hours").textContent = SITE_CONFIG.hours;
+</script>
+</body>
+</html>

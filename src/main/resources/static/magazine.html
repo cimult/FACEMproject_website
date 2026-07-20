@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Magazine | FACEM</title>
+<meta name="description" content="Les actualités, portraits et récits des clubs étudiants de l'Université du Lac Tanganyika."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/css/style.css"/>
+</head>
+<body data-page="magazine.html">
+<a href="#main" class="skip-link">Aller au contenu</a>
+<header class="site-header" id="site-header"></header>
+
+<main id="main">
+
+  <section class="hero" style="padding-bottom:0;">
+    <div class="container grid grid-2" style="align-items:center;">
+      <div id="magazine-featured"></div>
+      <div id="magazine-featured-img"></div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="flex-between mb-3" style="flex-wrap:wrap;gap:16px;">
+        <h2 class="headline-lg">Toutes les histoires</h2>
+        <div class="flex gap-sm" id="magazine-filters" style="flex-wrap:wrap;"></div>
+      </div>
+      <div class="grid grid-3" id="magazine-grid"></div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="glass-card newsletter-panel reveal">
+        <h2 class="display-lg">Ne manquez <span class="underline-accent">rien</span></h2>
+        <p class="body-lg mx-auto" style="max-width:480px;">Un résumé mensuel des meilleures histoires du campus, directement dans votre boîte mail.</p>
+        <form data-newsletter-form>
+          <input type="email" placeholder="Votre adresse e-mail" required/>
+          <button type="submit" class="btn btn-primary">S'abonner</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/pages/magazine.js"></script>
+</body>
+</html>

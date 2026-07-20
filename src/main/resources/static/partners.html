@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Nos partenaires | FACEM</title>
+<meta name="description" content="Les partenaires institutionnels, technologiques et associatifs qui soutiennent les clubs étudiants de l'Université du Lac Tanganyika."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/css/style.css"/>
+</head>
+<body data-page="partners.html">
+<a href="#main" class="skip-link">Aller au contenu</a>
+<header class="site-header" id="site-header"></header>
+
+<main id="main">
+
+  <section class="hero">
+    <div class="container text-center">
+      <span class="eyebrow">Impact régional</span>
+      <h1 class="display-xl mt-2 mx-auto max-w-lg">Une synergie <span class="italic-accent">d'acteurs engagés.</span></h1>
+      <p class="body-lg mx-auto mt-2" style="max-width:640px;">FACEM construit des ponts entre l'excellence académique et les forces vives de la région du lac Tanganyika, au bénéfice direct des étudiants de l'ULT.</p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <h2 class="headline-lg mb-3 text-center">Notre écosystème</h2>
+      <div class="grid grid-2" id="partners-grid"></div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="cta-dark reveal" style="text-align:left;">
+        <div class="grid grid-2" style="align-items:center;text-align:left;">
+          <div>
+            <h2 class="display-lg">Devenir <span class="text-secondary">partenaire.</span></h2>
+            <p class="body-lg mt-2">Rejoignez notre réseau et connectez votre organisation à plus de 350 étudiants engagés et talentueux de l'ULT.</p>
+          </div>
+          <form class="card" id="partner-form" style="background:var(--color-surface-container-lowest);">
+            <div class="form-field">
+              <label for="p-org">Nom de l'organisation</label>
+              <input type="text" id="p-org" name="organisation" required/>
+            </div>
+            <div class="form-field">
+              <label for="p-email">E-mail professionnel</label>
+              <input type="email" id="p-email" name="email" required/>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Devenir partenaire</button>
+            <div class="form-success" id="partner-form-success">✓ Merci ! Notre équipe vous recontactera sous 48h.</div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/pages/partners.js"></script>
+</body>
+</html>

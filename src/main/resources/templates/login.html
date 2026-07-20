@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Connexion | Espace Admin FACM</title>
+    <title>Connexion | Espace Admin FACEM</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,10 +23,10 @@
 
             <div class="form-header">
                 <div class="logo">
-                    <i class="fa-solid fa-hubspot"></i>
+                    <img th:src="@{/assets/img/logoFacem.jpg}" alt="FACEM" style="width:90px;height:90px;border-radius:12px;object-fit:contain;">
                 </div>
                 <h1>Connexion</h1>
-                <p>Espace d'administration et de gestion de la FACM</p>
+                <p>Espace d'administration et de gestion de la FACEM</p>
             </div>
 
             <div class="alert error-alert" th:if="${errorMessage}">
@@ -96,7 +96,7 @@
         </div>
 
         <div class="presentation-text">
-            <h2>Gestion centralisée de la FACM</h2>
+            <h2>Gestion centralisée de la FACEM</h2>
             <p>
                 Plateforme dédiée à la gestion des activités des clubs, à la validation des contenus publiés, à l’administration des membres du comité ainsi qu’à la gestion des différentes informations relatives aux clubs.
             </p>

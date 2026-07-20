@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-    console.log("Tableau de bord Admin FACM initialisé avec succès !");
+    console.log("Tableau de bord Admin FACEM initialisé avec succès !");
 
     // Éléments du DOM pour le menu Mobile
     const sidebar = document.getElementById('sidebar');

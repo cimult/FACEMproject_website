@@ -7,7 +7,7 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
-import org.springframework.security.web.server.context.SecurityContextServerWebExchangeWebFilter;
+
 
 @Configuration
 @EnableWebSecurity
@@ -16,7 +16,9 @@ public class SecurityConfig {
     public SecurityFilterChain SecrurityFilter(HttpSecurity http) throws  Exception{
     http
             .authorizeHttpRequests(auth -> auth
-                    .requestMatchers("/css/**","/js/**","/img/**").permitAll()
+                    .requestMatchers("/api/**").permitAll()
+                    .requestMatchers("/css/**","/js/**","/img/**","/assets/**").permitAll()
+                    .requestMatchers("/", "/index.html", "/*.html").permitAll()
                     .requestMatchers("/admin").permitAll()
                     .requestMatchers("/admin/**").hasRole("admin")
                     .anyRequest().authenticated()

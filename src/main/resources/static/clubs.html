@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Découvrez les clubs | FACEM</title>
+<meta name="description" content="Explorez tous les clubs étudiants de l'Université du Lac Tanganyika : technologie, environnement, culture, leadership, entrepreneuriat, bien-être."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/css/style.css"/>
+</head>
+<body data-page="clubs.html">
+<a href="#main" class="skip-link">Aller au contenu</a>
+<header class="site-header" id="site-header"></header>
+
+<main id="main">
+
+  <section class="hero" style="padding-bottom:0;">
+    <div class="container">
+      <div class="grid grid-2" style="align-items:center;">
+        <div class="reveal">
+          <span class="eyebrow">Écosystème du campus</span>
+          <h1 class="display-xl mt-2">Trouvez votre <br/><span class="italic-accent">communauté.</span></h1>
+          <p class="body-lg mt-2 max-w-md">Explorez les clubs de l'ULT où les idées se rencontrent, les amitiés se forment et les leaders de demain se révèlent. Votre parcours universitaire commence ici.</p>
+          <div class="flex gap-sm mt-3" id="clubs-filters" style="flex-wrap:wrap;"></div>
+        </div>
+        <div class="glass-card tilt-r reveal" style="padding:24px;">
+          <div class="nav-search" style="width:100%;padding:14px 20px;">
+            <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+            <input type="search" id="clubs-search-input" placeholder="Rechercher par nom, thème…" style="width:100%;"/>
+          </div>
+          <p class="caption mt-2">Astuce : essayez « environnement », « débat » ou « technologie ».</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <p id="clubs-empty" class="body-lg text-center" style="display:none;">Aucun club ne correspond à votre recherche pour le moment.</p>
+      <div class="grid grid-3" id="clubs-grid"></div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="cta-dark reveal">
+        <h2 class="display-lg">Vous ne trouvez pas <br/> ce que vous cherchez ?</h2>
+        <p class="body-lg max-w-md mx-auto mt-2">Créez votre propre club et donnez vie à votre projet pour les générations futures d'étudiants de l'ULT.</p>
+        <div class="hero-actions">
+          <a href="contact.html" class="btn btn-accent">Proposer un club</a>
+          <a href="about.html" class="btn btn-secondary">Voir les modalités</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/pages/clubs.js"></script>
+</body>
+</html>

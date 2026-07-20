@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>FACEM | Là où les idées deviennent des communautés</title>
+<meta name="description" content="FACEM fédère les clubs étudiants de l'Université du Lac Tanganyika (ULT) au Burundi : technologie, environnement, culture, leadership, entrepreneuriat et bien-être."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/css/style.css"/>
+</head>
+<body data-page="index.html">
+<a href="#main" class="skip-link">Aller au contenu</a>
+<header class="site-header" id="site-header"></header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <span class="eyebrow">FACEM — Clubs de l'Université du Lac Tanganyika</span>
+      <h1 class="display-xl mt-2">Là où les idées deviennent des <span class="underline-accent">communautés.</span></h1>
+      <p class="body-lg mx-auto" style="max-width:640px;">Bienvenue dans la vie associative de l'Université du Lac Tanganyika. Découvrez des clubs engagés, des récits inspirants et des rendez-vous qui rythment le campus.</p>
+      <div class="hero-search">
+        <input type="search" id="hero-search-input" placeholder="Rechercher un club, une passion…"/>
+        <button class="btn-icon" id="hero-search-btn" aria-label="Rechercher">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="grid grid-3" id="home-clubs-grid" style="margin-top:64px;grid-template-columns:repeat(4,1fr);"></div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="section-tight">
+    <div class="container">
+      <div class="stats-band reveal">
+        <div>
+          <div class="stat-num">6+</div>
+          <div class="stat-label">Clubs actifs</div>
+          <p class="stat-desc">Des opportunités d'engagement pour chaque filière.</p>
+        </div>
+        <div>
+          <div class="stat-num">350+</div>
+          <div class="stat-label">Étudiants engagés</div>
+          <p class="stat-desc">Un réseau vivant des esprits les plus brillants de l'ULT.</p>
+        </div>
+        <div>
+          <div class="stat-num">25+</div>
+          <div class="stat-label">Événements par an</div>
+          <p class="stat-desc">Ateliers, tournois, sorties terrain et soirées culturelles.</p>
+        </div>
+        <div>
+          <div class="stat-num">4</div>
+          <div class="stat-label">Partenaires majeurs</div>
+          <p class="stat-desc">Un écosystème connecté aux acteurs de la région.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Magazine preview -->
+  <section class="section-tight">
+    <div class="container">
+      <div class="flex-between mb-3" style="flex-wrap:wrap;gap:16px;">
+        <div>
+          <span class="label text-secondary">La Chronique FACEM</span>
+          <h2 class="display-lg mt-1">Dernières histoires</h2>
+        </div>
+        <a href="magazine.html" class="btn btn-secondary">Voir tout le magazine</a>
+      </div>
+      <div class="grid grid-2" style="grid-template-columns:1.4fr 1fr;align-items:start;">
+        <div id="home-featured-article"></div>
+        <div id="home-side-articles" style="display:flex;flex-direction:column;gap:32px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="section-tight">
+    <div class="container">
+      <div class="glass-card newsletter-panel reveal">
+        <h2 class="display-lg">Restez dans la <span class="underline-accent">boucle</span></h2>
+        <p class="body-lg mx-auto" style="max-width:520px;">Recevez les temps forts des clubs, les annonces d'événements et les histoires du campus chaque mois.</p>
+        <form data-newsletter-form>
+          <input type="email" placeholder="Votre adresse e-mail universitaire" required/>
+          <button type="submit" class="btn btn-primary">S'abonner</button>
+        </form>
+        <p class="form-note">Nous respectons votre vie privée. Désinscription possible à tout moment.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/pages/home.js"></script>
+<script>
+  document.getElementById("hero-search-btn").addEventListener("click", () => {
+    const v = document.getElementById("hero-search-input").value.trim();
+    window.location.href = v ? `clubs.html?q=${encodeURIComponent(v)}` : "clubs.html";
+  });
+  document.getElementById("hero-search-input").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") document.getElementById("hero-search-btn").click();
+  });
+</script>
+</body>
+</html>
